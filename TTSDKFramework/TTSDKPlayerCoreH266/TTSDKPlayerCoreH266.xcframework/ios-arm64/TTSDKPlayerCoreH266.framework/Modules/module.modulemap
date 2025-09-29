@@ -1,0 +1,5 @@
+framework module TTSDKPlayerCoreH266 {
+  umbrella header "TTSDKPlayerCoreH266.h"
+  export *
+  module * { export * }
+}

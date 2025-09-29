@@ -1,0 +1,5 @@
+framework module TTSDKScreenCapture {
+  umbrella header "TTSDKScreenCapture.h"
+  export *
+  module * { export * }
+}

@@ -1,0 +1,1 @@
+// TTSDKScreenCapture_Dummy.m

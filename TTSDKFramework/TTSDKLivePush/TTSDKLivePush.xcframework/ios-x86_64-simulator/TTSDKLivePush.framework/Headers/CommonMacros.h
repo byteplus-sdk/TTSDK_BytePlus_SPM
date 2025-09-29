@@ -1,0 +1,20 @@
+
+// Generated header file for bits component
+// date: 2025-09-23 11:58:14.735973
+
+#pragma once
+                           
+#define LIVE_CORE_VERSION "15.4.0.71-tob"
+#define LIVE_BIZ_IDENTIFIER "tob"
+#define LIVE_BIZ_IS_TOB 1
+#define LIVE_ENABLE_SCREEN_RECORDER 1
+#define LIVE_ENBALE_RTS 1
+#define LIVE_ENABLE_TRANSPORT_PROFILING 1
+#define LIVE_ENABLE_TT_LICENSE 1
+#define LIVE_ENABLE_OTHER_MIX_HANDLE 1
+#define LIVE_ENABLE_EFFECT_TOB_VERSION 1
+#define LIVE_HAVE_RTMPQ 1
+#define LIVE_HAVE_RTMPS 1
+#define LIVE_ENABLE_BMF_VIDEO_DENOISE 1
+#define LIVE_ENABLE_DEFAULT_BYTE_AUDIO_CONFIG 1
+#define LIVE_ENABLE_VOLCLOG 1
