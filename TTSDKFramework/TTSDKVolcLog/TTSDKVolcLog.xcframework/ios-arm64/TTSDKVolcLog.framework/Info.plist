@@ -25,7 +25,7 @@
 		<string>iPhoneOS</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>99255482</string>
+	<string>98274882</string>
 	<key>DTCompiler</key>
 	<string>com.apple.compilers.llvm.clang.1_0</string>
 	<key>DTPlatformBuild</key>
@@ -47,7 +47,7 @@
 	<key>TTSDK_IDENTIFIER</key>
 	<string>3f6c3140eea4d5cbd0358905a431945e_79ff168ea2ab45ad0f94b4ab3c1e44a8</string>
 	<key>TTSDK_VERSION_STRING</key>
-	<string>1.47.300-standard</string>
+	<string>1.47.300-premium</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>
