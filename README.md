@@ -4,7 +4,7 @@ This repository provides the official Swift Package Manager (SPM) distribution f
 
 1. In your Xcode project, click the **+** button under the **Package Dependencies** tab.  
 ![img](./images/add_spm.png)
-1. In the dialog box that appears, enter `git@github.com``:byteplus-sdk/TTSDK_BytePlus_SPM.git` in the upper-right corner, enter the version of the SDK you want to integrate, and click **Add Package** to add the TTSDK dependency.  
+1. In the dialog box that appears, enter `git@github.com:byteplus-sdk/TTSDK_BytePlus_SPM.git` in the upper-right corner, enter the version of the SDK you want to integrate, and click **Add Package** to add the TTSDK dependency.  
 ![img](./images/add_ttsdk_spm.png)	> 	We recommend that you select **Exact Version** as the **Dependency Rule**.  
 
 
