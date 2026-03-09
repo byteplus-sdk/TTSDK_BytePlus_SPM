@@ -257,52 +257,54 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * @locale zh
  * @type api
- * @brief 是否支持自动曝光。
- * @notes 需要在调用 [startVideoCapture:](#VeLivePusher-startvideocapture) 启动相机采集后，调用本方法。
+ * @brief 检查当前摄像头是否支持自动曝光功能。
+ * @notes 在调用 startVideoCapture:{@link #VeLivePusher#startVideoCapture:} 启动视频采集后，调用该方法。
  * @list VeLiveCameraDevice
  * @order 59
- * @return <br>
- *     - `YES`：支持；
- *     - `NO`：不支持。
+ * @return 
+ * - `YES`：支持。
+ * - `NO`：不支持。
  */
 /**
  * @locale en
  * @type api
- * @brief Checks whether auto exposure is supported.
- * @notes Call this method after calling [startVideoCapture:](#VeLivePusher-startvideocapture) to start camera capture.
+ * @brief Checks whether the current camera supports auto exposure.
+ * @notes Call this method after calling startVideoCapture:{@link #VeLivePusher#startVideoCapture:} to start video capture.
  * @list VeLiveCameraDevice
  * @order 59
- * @return - `YES`: Supported;
- *         - `NO`: Not supported.
+ * @return 
+ * - `YES`: Supported.
+ * - `NO`: Not supported.
  */
 - (BOOL)isAutoExposureEnabled;
 
 /**
  * @locale zh
  * @type api
- * @brief 开启/关闭自动曝光功能。
- * @notes 需要在调用 [startVideoCapture:](#VeLivePusher-startvideocapture) 启动相机采集后，调用本方法。
+ * @brief 开启或关闭自动曝光功能。
+ * @notes 在调用 startVideoCapture:{@link #VeLivePusher#startVideoCapture:} 启动视频采集后，调用该方法。
  * @list VeLiveCameraDevice
  * @order 60
- * @param enable 是否开启自动曝光，默认为 `NO`。
- *     - `YES`：开启；
- *     - `NO`：关闭。
- * @return <br>
- *     - `=0`：开启/关闭成功；
- *     - `≠0`：开启/关闭失败。
+ * @param enable 是否开启自动曝光功能。默认值为 `NO`。
+ *   - `YES`: 开启自动曝光。
+ *   - `NO`: 关闭自动曝光。
+ * @return 
+ *   - `0`: 成功。
+ *   - `≠0`: 失败。
  */
 /**
  * @locale en
  * @type api
- * @brief Enables or disables auto exposure.
- * @notes Call this method after calling [startVideoCapture:](#VeLivePusher-startvideocapture) to start camera capture.
+ * @brief Enables or disables the auto exposure feature.
+ * @notes Call this method after calling startVideoCapture:{@link #VeLivePusher#startVideoCapture:} to start video capture.
  * @list VeLiveCameraDevice
  * @order 60
- * @param enable Whether to enable auto exposure.
- *      - `YES`: Enable;
- *      - `NO`: (Default) Disable.
- * @return - `=0`: Success;
- *         - `≠0`: Failure.
+ * @param enable Whether to enable auto exposure. The default value is `NO`.
+ *   - `YES`: Enable auto exposure.
+ *   - `NO`: Disable auto exposure.
+ * @return 
+ *   - `0`: Success.
+ *   - `≠0`: Failure.
  */
 - (int)enableAutoExposure:(BOOL)enable;
 
@@ -435,8 +437,9 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * @locale zh
  * @type api
- * @brief 获取摄像头的当前曝光补偿。
- * @notes 需要在调用 [startVideoCapture:](#VeLivePusher-startvideocapture) 启动相机采集后，调用本方法。
+ * @brief 获取当前摄像头的曝光补偿。
+ * @return 当前摄像头的曝光补偿。`0` 代表无曝光补偿。取值范围为 [getMinExposureCompensation{@link #VeLiveCameraDevice#getMinExposureCompensation},getMaxExposureCompensation{@link #VeLiveCameraDevice#getMaxExposureCompensation}]。
+ * @notes 在调用 startVideoCapture:{@link #VeLivePusher#startVideoCapture:} 启动视频采集后，调用该方法。
  * @list VeLiveCameraDevice
  * @order 66
  */
@@ -444,8 +447,8 @@ NS_ASSUME_NONNULL_BEGIN
  * @locale en
  * @type api
  * @brief Gets the current exposure compensation of the camera.
- * @notes <br/>
- *        Call this method after calling [startVideoCapture:](#VeLivePusher-startvideocapture) to start camera capture.
+ * @return The current exposure compensation of the camera. `0` means no exposure compensation. The value range is [getMinExposureCompensation{@link #VeLiveCameraDevice#getMinExposureCompensation},getMaxExposureCompensation{@link #VeLiveCameraDevice#getMaxExposureCompensation}].
+ * @notes Call this method after calling startVideoCapture:{@link #VeLivePusher#startVideoCapture:} to start video capture.
  * @list VeLiveCameraDevice
  * @order 66
  */

@@ -262,6 +262,37 @@ typedef NS_ENUM(NSInteger, VCVodStrategyOnePlayConfig) {
 
 @end
 
+@protocol IVCPlaySessionInterface <NSObject>
+
+@required
+
+/// 策略输出控制，各个组件能力响应策略的控制
+/// - Parameters:
+///   - moduleType: 区分组件，比如 engine simPlayer videoProcessor
+///   - key: 能力项定义的 key
+///   - value: 对应能力的输出控制值
+- (void)strategyConfigIntOption:(NSInteger)moduleType key:(NSInteger)key value:(NSInteger)value;
+- (void)strategyConfigFloatOption:(NSInteger)moduleType key:(NSInteger)key value:(float)value;
+- (void)strategyConfigStringOption:(NSInteger)moduleType key:(NSInteger)key value:(nonnull NSString *)value;
+
+- (NSInteger)strategyFetchIntOption:(NSInteger)moduleType key:(NSInteger)key dValue:(NSInteger)dVal;
+- (float)strategyFetchFloatOption:(NSInteger)moduleType key:(NSInteger)key dValue:(float)dVal;
+- (nullable NSString *)strategyFetchStringOption:(NSInteger)moduleType key:(NSInteger)key dValue:(nullable NSString *)dVal;
+
+- (void)strategyOnEvent:(NSInteger)eventKey intVal:(NSInteger)value strVal:(nullable NSString *)strVal extraInfo:(nullable NSDictionary<NSString *, id>*)info;
+
+@end
+
+@protocol IVCPlayStrategyInterface <NSObject>
+
+@required
+- (void)configIntOptionToStrategy:(NSInteger)key value:(NSInteger)value;
+- (void)configFloatOptionToStrategy:(NSInteger)key value:(float)value;
+- (void)configStringOptionToStrategy:(NSInteger)key value:(nonnull NSString *)value;
+- (void)configDictOptionToStrategy:(NSInteger)key value:(nonnull NSDictionary<NSString *, id>*)value;
+
+@end
+
 @interface VCVodStrategyManager : NSObject
 
 @property(nonatomic, copy, nullable) NSString *appInfo;
@@ -296,7 +327,7 @@ typedef NS_ENUM(NSInteger, VCVodStrategyOnePlayConfig) {
                    dVal:(int64_t)dVal;
 - (void)setStringValue:(NSString *)value forKey:(NSInteger)key;
 - (NSString *)getStringValue:(NSInteger)key dVal:(NSString *)dVal;
-- (void)updateSettingsInfo:(NSString *)module info:(NSString *)infoString;
+- (void)updateSettingsInfo:(NSString *)moduleId info:(NSString *)infoString;
 
 - (NSString *) getEventLog:(NSString *)mediaId DEPRECATED_ATTRIBUTE;
 - (void) removeLogData:(NSString *)mediaId DEPRECATED_ATTRIBUTE;
@@ -333,6 +364,18 @@ typedef NS_ENUM(NSInteger, VCVodStrategyOnePlayConfig) {
 - (void)makeCurrentPlayer:(NSString *)mediaId;
 - (void)setPlayerOption:(int64_t)player optionKey:(NSInteger)key optionValue:(NSInteger)value;
 
+/// 需要 engine 或者 simPlayer 对接；对外不可访问。
+/// 策略中心是单例方式使用，通过这个方案将播放实例关联；
+/// - Parameters:
+///   - traceId: 对应播放的 traceId ,标识某次播放；策略中心可以关联到对应的播放信息。
+///   - oldTraceId: 对应当前实例上次的 traceId 信息
+///   - sessionRef: 业务层一次播放实例引用，策略中心弱引用，可以通过 'sessionRef' 策略能直接配置。
+/// - Result:
+///      返回 'strategyRef' 对象，对应 engine 或者 simPlayer 能区分实例对策略参数进行微调。
+- (nullable __weak id<IVCPlayStrategyInterface>)relatePlaySessionRef:(nullable NSString *)traceId
+                                                          oldTraceId:(nullable NSString *)oldTraceId
+                                                          sessionRef:(nullable __weak id<IVCPlaySessionInterface>)sessionRef;
+/// 建议使用 IVCPlayStrategyInterface 声明的方法；不用传 traceId 信息。
 - (void)setPlayConfig:(NSString *)traceId key:(NSInteger)key stringVal:(NSString *)value;
 - (void)setPlayConfig:(NSString *)traceId key:(NSInteger)key intVal:(NSInteger)value;
 - (void)setPlayConfig:(NSString *)traceId key:(NSInteger)key doubleVal:(double)value;
@@ -373,9 +416,11 @@ typedef NS_ENUM(NSInteger, VCVodStrategyOnePlayConfig) {
 
 - (NSDictionary<NSString *, id> *)selectBitrateNew:(VCStrategyMedia *)mediaInfo
                                               type:(VCVodStrategySelectType)type
-                                             param:(NSString *)param
+                                             param:(NSDictionary<NSString *, id> *)param
                                            context:(id)context;
 
+- (nullable NSDictionary<NSString *, id> *)getImageStrategyResult:(nonnull NSString *)url
+                                                        otherInfo:(nullable NSDictionary<NSString *, id> *)otherInfo;
 
 //MARK: - Super resolution
 

@@ -4,12 +4,9 @@
  @brief VeLivePlayerObserver
 */
 
-#import "TVLPlayerItem.h"
 #import "VeLivePlayerError.h"
-#import "TVLProtocol.h"
-@class VeLivePlayerStatistics;
-@class VeLivePlayerVideoFrame;
-@class VeLivePlayerAudioFrame;
+#import "VeLivePlayerData.h"
+#import "VeLivePlayerDef.h"
 @class TVLManager;
 
 /**

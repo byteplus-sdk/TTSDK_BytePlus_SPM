@@ -868,4 +868,15 @@ int avio_handshake(AVIOContext *c);
 * return IO interrupt callback
 */
 int avio_interrupt_callback(AVIOContext *c);
+
+typedef struct AVPacket AVPacket;
+typedef struct AVBufferRef AVBufferRef;
+
+typedef struct AVIOCustomClass {
+    const AVClass av_class;
+    int (*read_packet2)(void *opaque, AVBufferRef** buf, int buf_size);
+} AVIOCustomClass;
+
+const AVClass* avio_get_custom_class(void);
+
 #endif /* AVFORMAT_AVIO_H */

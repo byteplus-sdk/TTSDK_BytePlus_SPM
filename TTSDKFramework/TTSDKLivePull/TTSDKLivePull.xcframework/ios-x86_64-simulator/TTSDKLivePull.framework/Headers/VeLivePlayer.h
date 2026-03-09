@@ -4,8 +4,8 @@
  @brief VeLivePlayer
 */
 
-#import "TVLManager+Interface.h"
 #import "VeLivePlayerObserver.h"
+#import "VeLivePlayerStreamData.h"
 
 @class VeLivePlayerLogConfig;
 
@@ -51,7 +51,18 @@ NS_ASSUME_NONNULL_BEGIN
  * @type api
  * @brief The live player.
  */
+@interface TVLManager : NSObject @end
 @interface TVLManager (VeLivePlayer)
+/**
+ * @locale zh
+ * @type api
+ * @brief 直播播放器。
+ */
+/**
+ * @locale en
+ * @type api
+ * @brief The live player.
+ */
 
 /**
  * @locale zh
@@ -386,23 +397,6 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)setPlayStreamData:(VeLivePlayerStreamData *_Nonnull)streamData;
 
-
-/**
- * @locale en
- * @list 
- * @hidden (iOS)
- * @param item
- */
-/**
- * @locale zh
- * @list
- * @hidden (iOS)
- * @brief 预创建播放器。
- * @notes 调用本方法会提前触发播放准备工作，包括预建连等。
- * @param item 待播放的直播流信息。
- */
-- (void)prepare:(TVLPlayerItem *_Nonnull)item;
-
 /**
  * @locale zh
  * @type api
@@ -425,6 +419,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  * @locale zh
+ * @hidden (iOS)
  * @type api
  * @brief 暂停播放。
  * @notes 调用本方法暂停播放后，会触发 [onPlayerStatusUpdate:status:](188119#VeLivePlayerObserver-onplayerstatusupdate-status) 播放器状态回调。
@@ -433,6 +428,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 /**
  * @locale en
+ * @hidden (iOS)
  * @type api
  * @brief Pauses playback.
  * @notes <br/>
@@ -440,7 +436,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @list playerMethod
  * @order 11
  */
-- (void)pause;
+- (void)pause DEPRECATED_MSG_ATTRIBUTE("This API is deprecated and it's use is not recommended. You can use `stop` instead.");
 
 /**
  * @locale zh
@@ -749,6 +745,24 @@ NS_ASSUME_NONNULL_BEGIN
  *        - `NO`: Turn off.
  */
 - (void)setEnableSuperResolution:(BOOL)enable;
+
+/**
+ * @locale en
+ * @brief Set whether to enable video sharpening.
+ * @list playerMethod
+ * @param enable Set whether to enable video sharpening. The default value is `false`.
+ *        - true: Enable;
+ *        - false: Disable.
+ */
+/**
+ * @locale zh
+ * @brief 设置是否开启视频锐化。
+ * @list playerMethod
+ * @param enable 是否开启视频锐化，默认值为 `false`。
+ *        - true：开启；
+ *        - false：关闭。
+ */
+- (void)setEnableSharpen:(BOOL)enable;
 
 /**
  * @locale zh

@@ -40,6 +40,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)supportHLSSeamlessSwitch;
 
+- (void)extendVideoUrlParams:(NSDictionary *)extendParams;
+
 /// build unique cache key
 + (nullable NSString *)buildCacheKey:(NSString *)vid
                               params:(NSDictionary *)params

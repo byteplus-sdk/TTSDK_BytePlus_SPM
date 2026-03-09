@@ -78,10 +78,10 @@ public:
 class VCN_INTERFACE_EXPORT VCNHttpParserSocketInfoManager{
 public:
     virtual ~VCNHttpParserSocketInfoManager() {}
-    virtual VCNSocketInfo * getSocketInfoByIp(const char* host, const char* ipList, int port, int lowerProto, int preferDNSType = -1) = 0;
-    virtual VCNSocketInfo * getUniversalSocketInfoByIp(const char* host, const char* ipList, int port, int lowerProto) = 0;
-    virtual VCNSocketInfo * getSocketInfoByHost(const char* host, int port, int lowerProto, const char* customHost, int dvvr, int preferDNSType = -1) = 0;
-    virtual VCNSocketInfo * getUniversalSocketInfoByHost(const char* host, int port, int lowerProto, const char* customHost) = 0;
+    virtual VCNSocketInfo * getSocketInfoByIp(const char* host, const char* ipList, int port, int lowerProto, int preferDNSType = -1, int priority = 0) = 0;
+    virtual VCNSocketInfo * getUniversalSocketInfoByIp(const char* host, const char* ipList, int port, int lowerProto, int priority = 0) = 0;
+    virtual VCNSocketInfo * getSocketInfoByHost(const char* host, int port, int lowerProto, const char* customHost, int dvvr, int preferDNSType = -1, int priority = 0) = 0;
+    virtual VCNSocketInfo * getUniversalSocketInfoByHost(const char* host, int port, int lowerProto, const char* customHost, int priority = 0) = 0;
     virtual bool setSocketInfo(VCNSocketInfo* info) = 0;
     virtual bool setUniversalSocketInfo(VCNSocketInfo* info) = 0;
 };

@@ -22,6 +22,7 @@
 /* masterPlaylist interface*/
 @property (nonatomic, weak, nullable) id<TTVideoEngineMasterPlaylistDelegate> masterPlaylistDelegate;
 @property (nonatomic, strong, nullable) TTVideoEngineMasterPlaylist *masterPlaylist;
+@property (nonatomic, strong, nullable) TTVideoEngineInfoModel *masterM3u8InfoModel;
 
 @end
 

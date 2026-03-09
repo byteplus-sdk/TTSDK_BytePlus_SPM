@@ -43,6 +43,9 @@ NS_ASSUME_NONNULL_BEGIN
 #define VeLiveKeySetEnableScreenCapturePtsOptimization @"VeLiveKeySetEnableScreenCapturePtsOptimization"
 #define VeLiveKeySetEnableByteAudioRecordSilentFix @"VeLiveKeySetEnableByteAudioRecordSilentFix"
 #define VeLiveKeySetEnableShaderAlphaSupport @"VeLiveKeySetEnableShaderAlphaSupport"
+#define VeLiveKeySetEnableEncodeBitrateCheck @"VeLiveKeySetEnableEncodeBitrateCheck"
+#define VeLiveKeySetEncodeBitrateCheckInterval @"VeLiveKeySetEncodeBitrateCheckInterval"
+#define VeLiveKeySetEnableAdjustNetworkQuality @"VeLiveKeySetEnableAdjustNetworkQuality"
 /*
 property key define for internal (对tob不可见)
  */

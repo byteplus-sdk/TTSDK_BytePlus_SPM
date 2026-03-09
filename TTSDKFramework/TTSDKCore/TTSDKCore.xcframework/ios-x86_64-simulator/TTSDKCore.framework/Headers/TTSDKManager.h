@@ -383,7 +383,7 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
 
 /**
  * @locale zh
- * @brief 是否使用新的license检验，默认为 YES
+ * @brief 是否使用新的license检验，默认为 NO
  */
 @property (nonatomic, assign) BOOL newLicenseCheckVersion;
 
@@ -516,9 +516,20 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
  */
 + (NSString *)getRangersDeivceID DEPRECATED_MSG_ATTRIBUTE("use [TTSDKManager getRangersDeviceID]");
 
-/// 仅当SDK初始化未配置启用AppLog（startWithConfiguration中，shouldInitAppLog为NO）时，该方法提供在启动后启用AppLog的能力
-/// @param configuration TTSDK相关配置信息
+/**
+ * @locale zh
+ * @api
+ * @brief 仅当SDK初始化未配置启用AppLog（startWithConfiguration中，shouldInitAppLog为NO）时，该方法提供在启动后启用AppLog的能力
+ * @param configuration TTSDK相关配置信息
+ */
 + (void)startRangersAppLogWithConfiguration:(TTSDKConfiguration *)configuration;
+
+/**
+ * @locale zh
+ * @type api
+ * @brief 跳过 TTSDK 初始化检查
+ */
++ (void)skipTTSDKInitValidation;
 @end
 
 NS_ASSUME_NONNULL_END

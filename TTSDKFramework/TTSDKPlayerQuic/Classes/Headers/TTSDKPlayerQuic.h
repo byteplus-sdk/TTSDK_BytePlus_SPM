@@ -41,6 +41,8 @@
 #import "TTVideoEngineConfigCenterProtocol.h"
 #import "TTVideoEngineConfigItem.h"
 #import "TTVideoEngineDownloader.h"
+#import "TTVideoEngineFpsDownloadTask.h"
+#import "TTVideoEngineFpsOfflineManager.h"
 #import "TTVideoEngineEventManager.h"
 #import "TTVideoEngineLoadProgress.h"
 #import "TTVideoEnginePreloader.h"

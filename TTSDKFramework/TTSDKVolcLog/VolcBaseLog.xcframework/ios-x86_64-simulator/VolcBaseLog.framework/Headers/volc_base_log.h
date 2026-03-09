@@ -38,7 +38,6 @@ enum VolcBaseLogLevel {
 
 
 struct VolcBaseLogConfig {
-    explicit VolcBaseLogConfig();
     /**
      * @brief log_path, path of write log, if 'log_path' is nullptr, will use the default path.
      *        default path:

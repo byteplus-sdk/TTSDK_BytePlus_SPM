@@ -180,4 +180,10 @@ int ffio_close_null_buf(AVIOContext *s);
  */
 void ffio_free_dyn_buf(AVIOContext **s);
 
+int ffio_stitch_partial_packet(AVIOContext *s, AVPacket *pkt, int size, AVBufferRef *read_buf, int read_buf_size);
+
+int ffio_read_packet_with_copy(AVIOContext *s, AVPacket *pkt, int size);
+
+int ffio_read_packet2(AVIOContext *s, AVPacket* pkt, int size);
+
 #endif /* AVFORMAT_AVIO_INTERNAL_H */

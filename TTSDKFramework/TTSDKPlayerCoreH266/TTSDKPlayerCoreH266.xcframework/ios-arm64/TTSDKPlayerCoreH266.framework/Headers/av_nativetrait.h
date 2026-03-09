@@ -30,8 +30,16 @@ enum TraitType: int {
     LiveCallback = 4,
     LoadControl = 5,
     ExtRender = 6,
-    HLSChooseStream = 7,
-    BufferProcessProto = 8,
+
+    HLSChooseStream = 7, // Tob
+    BufferProcessProto = 8, // Tob
+
+    LiveABRCallback = 9,
+    LiveIOFormat = 10,
+
+    #ifdef __LICENSE__
+    HLSCustomKey = 11,
+    #endif
 
     // Raw Ptr Wrapper Traits
     PtrVPiOS = 1001,

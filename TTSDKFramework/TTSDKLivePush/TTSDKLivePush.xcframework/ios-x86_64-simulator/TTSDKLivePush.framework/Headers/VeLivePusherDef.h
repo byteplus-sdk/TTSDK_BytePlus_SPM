@@ -632,6 +632,26 @@ typedef NS_ENUM(NSInteger, VeLivePusherCode) {
      * @brief Audio error.
      */
     VeLivePusherAudioDeviceError  = -9,
+    
+    /**
+     * @locale zh
+     * @brief 调用 switchVideoCapture:{@link #VeLivePusher#switchVideoCapture:} 切换视频采集类型失败。请确保视频采集已通过 startVideoCapture:{@link #VeLivePusher#startVideoCapture:} 成功开启，且应用已获得目标采集设备（如摄像头）的使用权限。
+     */
+    /**
+     * @locale en
+     * @brief Failed to switch video capture type when calling switchVideoCapture:{@link #VeLivePusher#switchVideoCapture:}. Ensure that video capture has been started via startVideoCapture:{@link #VeLivePusher#startVideoCapture:} and the app has been granted permission to use the target capture device such as camera.
+     */
+    VeLivePusherSwitchVideoCaptureError = -10,
+    
+    /**
+     * @locale zh
+     * @brief 调用 switchAudioCapture:{@link #VeLivePusher#switchAudioCapture:} 切换音频采集类型失败。请确保音频采集已通过 startAudioCapture:{@link #VeLivePusher#startAudioCapture:} 成功开启，且应用已获得目标采集设备（如麦克风）的使用权限。
+     */
+    /**
+     * @locale en
+     * @brief Failed to switch audio capture type when calling switchAudioCapture:{@link #VeLivePusher#switchAudioCapture:}. Ensure that audio capture has been started via startAudioCapture:{@link #VeLivePusher#startAudioCapture:} and the app has been granted permission to use the target capture device such as microphone.
+     */
+    VeLivePusherSwitchAudioCaptureError = -11,
 
     /**
      * @locale zh
@@ -712,6 +732,24 @@ typedef NS_ENUM(NSInteger, VeLivePusherErrorCode) {
      */
     VeLivePusherVideoCapturePermissionError = -302,
     /**
+      * @locale zh
+      * @brief 将视频采集类型设置为 `VeLiveVideoCaptureCustomImage`（静态图片）后，未调用 updateCustomImage:{@link #VeLivePusher#updateCustomImage:} 方法设置静态图片，导致采集失败。
+      */
+     /**
+      * @locale en
+      * @brief After setting the video capture type to `VeLiveVideoCaptureCustomImage` (static image), the updateCustomImage:{@link #VeLivePusher#updateCustomImage:} method was not called to set the static image, resulting in capture failure.
+      */
+    VeLivePusherVideoCaptureNoCustomImage = -303,
+   /**
+      * @locale zh
+      * @brief 将视频采集类型设置为 `VeLiveVideoCaptureLastFrame`（尾帧）后，未采集到尾帧导致采集失败。请至少调用一次 startVideoCapture:{@link #VeLivePusher#startVideoCapture:} 方法，切换至其他视频采集类型。
+      */
+     /**
+      * @locale en
+      * @brief After setting the video capture type to `VeLiveVideoCaptureLastFrame` (last frame), capture failed because the last frame was not captured. Call the startVideoCapture:{@link #VeLivePusher#startVideoCapture:} method at least once to switch to another video capture type.
+      */
+    VeLivePusherVideoCaptureNoLastFrame = -304,
+    /**
      * @locale zh
      * @brief 音频采集类型错误，可能是由于不支持的音频采集类型或者设备不兼容。
      */
@@ -738,6 +776,16 @@ typedef NS_ENUM(NSInteger, VeLivePusherErrorCode) {
      * @brief Video encoding error, possibly caused by a configuration issue with the video encoder or an error during encoding.
      */
     VeLivePusherVideoEncoderSubErrorCode = -500,
+    
+    /**
+     * @locale zh
+     * @brief 开启外部视频采集后，长时间未调用 pushExternalVideoFrame:{@link #VeLivePusher#pushExternalVideoFrame:} 方法推送视频帧，导致视频编码失败。
+     */
+    /**
+     * @locale en
+     * @brief Video encoding failed because the pushExternalVideoFrame:{@link #VeLivePusher#pushExternalVideoFrame:} method was not called for a long time to push video frames after enabling external video capture.
+     */
+    VeLivePusherVideoEncoderNoDataErrorCode = -501,
     /**
      * @locale zh
      * @brief 音频编码错误，可能是由于音频编码器的配置问题或者编码过程中出现错误。
@@ -747,6 +795,15 @@ typedef NS_ENUM(NSInteger, VeLivePusherErrorCode) {
      * @brief Audio encoding error, possibly caused by a configuration issue with the audio encoder or an error during encoding.
      */
     VeLivePusherAudioEncoderSubErrorCode = -600,
+     /**
+      * @locale zh
+      * @brief 开启外部音频采集后，长时间未调用 pushExternalAudioFrame:{@link #VeLivePusher#pushExternalAudioFrame:} 方法推送音频帧，导致音频编码失败。
+      */
+     /**
+      * @locale en
+      * @brief Audio encoding failed because the pushExternalAudioFrame:{@link #VeLivePusher#pushExternalAudioFrame:} method was not called for a long time to push audio frames after enabling external audio capture.
+      */
+    VeLivePusherAudioEncoderNoDataCode = -601,
     /**
      * @locale zh
      * @brief 网络错误，可能是由于网络连接的问题，如网络不稳定、网络延迟过高等。
@@ -1333,16 +1390,6 @@ typedef NS_ENUM(NSInteger, VeLiveAudioSampleRate) {
 typedef NS_ENUM(NSInteger, VeLiveAudioChannel) {
     /**
      * @locale zh
-     * @brief 单声道，适用于语音通信，节省带宽。
-     */
-    /**
-     * @locale en
-     * @brief Mono, which is suitable for voice communication and saves bandwidth.
-     */
-    VeLiveAudioChannelMono = 1,
-
-    /**
-     * @locale zh
      * @brief 立体声，适用于音乐播放，提供更丰富的音频体验。
      */
     /**
@@ -1649,13 +1696,13 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * @locale zh
  * @brief 是否开启硬件编码，默认值为 `YES`，支持的取值包括：<br>
- *        - `YES`：(Default) 开启；
- *        - `NO`：不开启。
+ *        - `YES`：开启。
+ *        - `NO`：关闭。
  */
 /**
  * @locale en
  * @brief Whether to enable hardware encoding.<br>
- *        - `YES`: (Default) Enable;
+ *        - `YES`: Enable.
  *        - `NO`: Disable.
  */
 @property (nonatomic, assign) BOOL enableAccelerate;

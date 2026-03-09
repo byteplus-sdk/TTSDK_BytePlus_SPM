@@ -71,6 +71,16 @@ FOUNDATION_EXTERN const NSInteger TTVideoEnginePrloadPriorityHigh;
  */
 FOUNDATION_EXTERN const NSInteger TTVideoEnginePrloadPriorityHighest;
 
+extern NSString *const kTTVideoEngineForceDashSource;
+
+/**
+ * @locale zh
+ * @hidden
+ * @brief custom hls exchange url trace id key.
+ */
+extern NSString* const CustomizationHLSExchangeURLTraceIDKey;
+
+
 /**
  * @locale zh
  * @hidden
@@ -1183,7 +1193,7 @@ typedef NS_ENUM(NSInteger, MdlKeyPlayInfo) {
 /**
  * @locale zh
  * @type api
- * @brief 根据缓存 key 删除数据加载模块的缓存数据。
+ * @brief 根据缓存 key 删除数据加载模块的缓存数据。优先删除下载目录下的数据，若下载目录下没有数据，则删除缓存目录下的数据。
  * @param key 数据加载模块中缓存数据的唯一标识。
  */
 /**
@@ -1195,10 +1205,47 @@ typedef NS_ENUM(NSInteger, MdlKeyPlayInfo) {
 
 /**
  * @locale en
- * @brief Delete the cache data of the data loading module based on the cache key.
+ * @brief Delete the cache data of the data loading module based on the cache key. First delete the data in the download directory, if there is no data in the download directory, delete the data in the cache directory.
  * @param key The unique identifier for cached data in the data loading module.
  */
 + (void)ls_removeFileCacheByKey:(NSString *)key;
+
+/**
+ * @locale zh
+ * @type keytype
+ * @brief MDL任务类型
+ */
+/**
+ * @locale en
+ * @type keytype
+ * @brief MDL task type
+ */
+typedef NS_ENUM(NSInteger, MDLTaskType) {
+    MDLTaskTypePlay = 1,
+    MDLTaskTypePreload  = 2,
+    MDLTaskTypeDownload = 3,
+    MDLTaskTypePreconnect = 4,
+};
+
+/**
+ * @locale zh
+ * @type api
+ * @brief 根据缓存 key 和 任务类型删除数据加载模块的缓存数据。
+ * @param key 数据加载模块中缓存数据的唯一标识。
+ */
+/**
+ * @locale em
+ * @type api
+ * @brief Remove the file disk cache by key.
+ * @param key cache key.
+ */
+
+/**
+ * @locale en
+ * @brief Delete the cache data of the data loading module based on the cache key and task type.
+ * @param key The unique identifier for cached data in the data loading module.
+ */
++ (void)ls_removeFileCacheByKey:(NSString *)key andTaskType:(MDLTaskType)taskType;
 
 /**
  * @locale zh
@@ -1786,6 +1833,7 @@ typedef NS_ENUM(NSInteger, MdlKeyPlayInfo) {
 - (void)_registerMdlProtocolHandle;
 - (BOOL)firstNativeRegister;
 - (void)_registerHLSProxyProtocolHandle;
+- (void)_registerDASHProxyProtocolHandle;
 + (void)_ls_addObserver:(__weak id)observer forKey:(NSString *)key;
 + (void)_ls_removeObserver:(__weak id)observer forKeys:(NSArray *)keys;
 + (nullable NSString *)_ls_keyFromFilePath:(NSString *)filePath;
@@ -1886,6 +1934,16 @@ typedef NS_ENUM(NSInteger, MdlKeyPlayInfo) {
 
 /**
  * @locale zh
+ * @brief 自定义请求 header。
+ */
+/**
+ * @locale en
+ * @brief Set custom header.
+ */
+- (void)setCustomHeaderValue:(NSString *)value forKey:(NSString *)key;
+
+/**
+ * @locale zh
  * @hidden
  * @type api
  * @brief 取消预加载
@@ -1965,6 +2023,26 @@ typedef NS_ENUM(NSInteger, MdlKeyPlayInfo) {
  * @brief The preloading priority defaults to `TTVideoEnginePrloadPriorityDefault`.
  */
 @property (nonatomic, assign) NSInteger priorityLevel;
+
+/**
+ * @locale zh
+ * @brief 自定义私有加密密钥。用于播放加密视频。
+ */
+/**
+ * @locale en
+ * @brief custom decryption key
+ */
+@property (nonatomic, strong, nullable) NSString *decryptionKey;
+
+/**
+ * @locale zh
+ * @brief 强制指定为hls源，通常情况下不建议使用。
+ */
+/**
+ * @locale en
+ * @brief force use hls proxy.
+ */
+@property (nonatomic, assign) BOOL isForceUseHLSProxy;
 
 /**
  * @locale zh
@@ -2674,6 +2752,16 @@ typedef NS_ENUM(NSInteger, MdlKeyPlayInfo) {
  * @brief gear strategy v2, auto select extra params, default is nil
  */
 @property (nonatomic, copy, nullable) NSDictionary* selectBitrateExtraParams;
+
+/**
+ * @locale zh
+ * @brief 设置视频播放地址扩展参数。
+ */
+/**
+ * @locale en
+ * @brief Set the video url extension parameters.
+ */
+@property (nonatomic, strong, nullable) NSDictionary *urlExtendParams;
 
 /**
  * @locale zh
@@ -3406,6 +3494,7 @@ typedef NS_ENUM(NSInteger, VEMDLKey) {
     VEMDLKeyIKeyIsEncryptVersion = (1<<14) + 103,
 
     VEMDLKeyIsEnableTTNetDownloader_BOOL = (1<<14) + 104,
+    VEMDLKeyIsEnableMDLVerboseLog_BOOL = (1<<14) + 105,
 
     /// tob
     VEMDLKeyIsEnableReportHeaders = (1<<15) + 1,
@@ -4118,6 +4207,24 @@ typedef NS_ENUM(NSInteger, VEMDLKey) {
 */
 /**
  * @locale en
+ * @hidden
+ */
+@property(nonatomic, assign) BOOL isEnableMasterM3u8PreloadAutoSelect;
+/**
+ * @locale zh
+ * @hidden
+*/
+/**
+ * @locale en
+ * @hidden
+ */
+@property(nonatomic, assign) BOOL isEnableMasterM3u8SelectStreamByBandwidthOnly;
+/**
+ * @locale zh
+ * @hidden
+*/
+/**
+ * @locale en
  * @hidden (iOS)
  */
 @property(nonatomic, assign) BOOL isEnableReqWaitNetReachable;
@@ -4480,6 +4587,18 @@ typedef NS_ENUM(NSInteger, VEMDLKey) {
  *        - NO: No.
  */
 @property(nonatomic, assign) BOOL isEnableHLSProxy;
+
+/**
+ * @locale zh
+ * @hidden
+ * @brief Dash Proxy Enable
+ */
+/**
+ * @locale en
+ * @hidden
+ * @brief Dash Proxy Enable
+ */
+@property(nonatomic, assign) BOOL isEnableDashProxy;
 /**
  * @locale zh
  * @hidden 
@@ -4645,6 +4764,26 @@ typedef NS_ENUM(NSInteger, VEMDLKey) {
  * @brief is enable ttnet downloader
  */
 @property(nonatomic, assign) BOOL isEnableTTNetDownloader;
+
+/**
+ * @locale zh
+ * @hidden
+ * @brief 开启 mdl 全部 log (verbose log)
+ */
+/**
+ * @locale en
+ * @hidden
+ * @brief Enable mdl full log (verbose log)
+ */
+@property(nonatomic, assign) BOOL isEnableVerboseLog;
+
+/**
+ * @locale zh
+ * @hidden
+ * @brief is skip downloader startup check
+ */
+@property(nonatomic, assign) BOOL isSkipDownloaderStartupCheck;
+
 @end
 
 /**

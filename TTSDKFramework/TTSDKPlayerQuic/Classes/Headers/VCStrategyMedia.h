@@ -110,6 +110,7 @@ typedef NS_ENUM(NSInteger, VCStrategyMediaUrlItemType) {
 
 /// preload task end callback
 @property (nonatomic, copy, nullable) void(^preloadEnd)(NSError *_Nullable error);
+@property (nonatomic, copy, nullable) void(^preloadEndWithInfo)(NSError *_Nullable error, NSDictionary *_Nullable dictInfo);
 
 /// preload task cancel call back.
 @property (nonatomic, copy, nullable) void(^preloadCanceled)(void);

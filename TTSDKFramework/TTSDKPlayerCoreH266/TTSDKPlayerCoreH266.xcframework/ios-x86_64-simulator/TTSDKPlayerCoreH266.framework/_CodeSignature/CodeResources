@@ -14,11 +14,11 @@
 		</data>
 		<key>Headers/TTAVTraitObject.h</key>
 		<data>
-		mhyJr3T4HVvuoPatJWrtrJK5Mhw=
+		al8heqx26hpr65j6CmzZ4ZpziME=
 		</data>
 		<key>Headers/TTPlayerDef.h</key>
 		<data>
-		QpX4TrEkyus1BTBpehy4vDhG+7I=
+		8z8VEUb6qDTUMCUEaZEWtSnDe4M=
 		</data>
 		<key>Headers/TTSDKPlayerCoreH266.h</key>
 		<data>
@@ -34,11 +34,11 @@
 		</data>
 		<key>Headers/av_nativetrait.h</key>
 		<data>
-		K02uPoo4pn5lshTblgTMV0hMUis=
+		ztIwDuRoHoGXjRGtpdQ49QGRrxk=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		tYVM9wo5g/YdPBNMdScwTFtnKHQ=
+		/X2w5pTirKlaKYmxH0edJdAGIms=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -65,14 +65,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0w5cPQc+xGmphMSHWTU0FQRR3crBGUggMTrI+2L6xbM=
+			YdW9ryakcZYswEsovSS6IS50rw89tCUbxdBHTDQGWd4=
 			</data>
 		</dict>
 		<key>Headers/TTPlayerDef.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dOlQWG3/95nVtvFPJkVsfmRRH0VohIBkhOJYGIs0d0g=
+			3aQCI0K/bPNAHSmprBCcZfgjjGt/WigPmQ50lBvb9ys=
 			</data>
 		</dict>
 		<key>Headers/TTSDKPlayerCoreH266.h</key>
@@ -100,7 +100,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			C6J4wEJg35FKz0QYU8c4NTHHbFhR/QtvhamhtIp8GQI=
+			NemBc1s0j3mA+HLeCOyi+V+ydotpEzzstZgOJiAy6+o=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

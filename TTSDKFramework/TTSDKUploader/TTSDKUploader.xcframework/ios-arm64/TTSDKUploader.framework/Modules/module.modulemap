@@ -1,0 +1,5 @@
+framework module TTSDKUploader {
+  umbrella header "TTSDKUploader.h"
+  export *
+  module * { export * }
+}

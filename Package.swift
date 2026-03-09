@@ -62,6 +62,12 @@ let package = Package(
                 "TTSDKVolcLog", "TTSDKVolcBaseLog", "TTPlayerMetalLib",
                 "TTBMFResources", "TTSDKPlayerH266", "TTSDKVCN", "TTSDKLibVCN", "TTSDKBMF"
                      ]
+        ),
+        .library(
+            name: "TTSDK_Uploader",
+            targets: [
+                "TTSDKCore", "TTSDKTools", "TTSDKSSL", "TTSDKCrypto", "TTSDKVCN", "TTSDKLibVCN", "TTSDKUploader"
+                     ]
         )
     ],
     
@@ -175,6 +181,10 @@ let package = Package(
         .binaryTarget(
             name: "TTSDKVolcBaseLog",
             path: "./TTSDKFramework/TTSDKVolcLog/VolcBaseLog.xcframework"
+        ),
+        .binaryTarget(
+            name: "TTSDKUploader",
+            path: "./TTSDKFramework/TTSDKUploader/TTSDKUploader.xcframework"
         ),
         .target(
             name: "TTPlayerMetalLib",

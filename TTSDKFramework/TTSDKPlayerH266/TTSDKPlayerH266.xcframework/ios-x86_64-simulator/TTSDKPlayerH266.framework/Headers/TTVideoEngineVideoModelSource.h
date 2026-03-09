@@ -8,6 +8,7 @@
 #import <Foundation/Foundation.h>
 #import "TTVideoEngineMediaSource.h"
 #import "TTVideoEngineModel.h"
+#import "TTVideoEngine+SubTitle.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -64,6 +65,36 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief Get the preloaded resolution, the value set by resolution is used by default. If the resolution is switched during business playback, this callback can be used to synchronize and modify the preloaded resolution.
  */
 @property (nonatomic, strong, nullable) TTVideoEngineResolutionType (^preloadVideoResolution)(void);
+
+/**
+ * @locale zh
+ * @brief 字幕Id。
+ */
+/**
+ * @locale en
+ * @brief subtitle id.
+ */
+@property (nonatomic, assign) NSInteger subtitleId;
+
+/**
+ * @locale zh
+ * @brief 字幕源。
+ */
+/**
+ * @locale en
+ * @brief subtitle info
+ */
+@property (nonatomic, strong, nullable) TTVideoEngineSubDecInfoModel *subtitleInfoModel;
+
+/**
+ * @locale zh
+ * @brief 播放或预加载的自定义 headers。
+ */
+/**
+ * @locale en
+ * @brief play or preload headers.
+ */
+@property (nonatomic, strong, nullable) NSDictionary<NSString *, NSString *> *customHeaders;
 
 /**
  * @locale zh

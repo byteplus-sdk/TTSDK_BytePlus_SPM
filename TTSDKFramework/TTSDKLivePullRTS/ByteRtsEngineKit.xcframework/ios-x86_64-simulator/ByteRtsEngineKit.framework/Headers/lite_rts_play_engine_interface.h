@@ -20,6 +20,8 @@ class IRTSPlayEngineObserver {
 
     virtual void OnVideoFrame(const RTSVideoFrame& vframe) = 0;
 
+    virtual void OnRtpPacket(const RTSRtpPacket& rtp_packet) = 0;
+
     virtual void OnRtcpAppMsg(const uint8_t* data, int len, uint8_t type, uint16_t report_id) = 0;
 
     virtual void OnLogPrint(RTSPlayEngineLogLevel level, const char* content, void* biz_data) = 0;
@@ -100,6 +102,8 @@ class IRTSPlayEngine {
      virtual int32_t GetTracePrint(RTSTraceType trace_type, RTSPlayEngineTrace* rts_trace) = 0;
 
      virtual int32_t GetPlayingBufferCacheInfo(RTSPlayEngineStats* jitter_buffer_stats) = 0;
+    
+    virtual int32_t GetStartPlayStats(RTSStartPlayRtpRecvStats *out_stats) = 0;
 
      virtual bool SetAudioVolume(int32_t volume) = 0;
 
@@ -110,13 +114,10 @@ class IRTSPlayEngine {
      virtual int RTMSendCustomAppRtcp(uint8_t* msg, const uint16_t msg_len, const uint8_t msg_type, const uint16_t id) = 0;
 
      virtual void SetAudioMute(bool mute) = 0;
+
      virtual ~IRTSPlayEngine() = default;
 };
 
 BYTE_RTS_EXPORT IRTSPlayEngine* CreateRtsPlayEngine(const char* app_id);
 BYTE_RTS_EXPORT void DestroyRtsPlayEngine(IRTSPlayEngine* engine);
-
-BYTE_RTS_EXPORT IRTSPlayEngine* CreateRtsPlayEngineV2(const char* app_id);
-BYTE_RTS_EXPORT void DestroyRtsPlayEngineV2(IRTSPlayEngine* engine);
-
 } /* namespace byterts */

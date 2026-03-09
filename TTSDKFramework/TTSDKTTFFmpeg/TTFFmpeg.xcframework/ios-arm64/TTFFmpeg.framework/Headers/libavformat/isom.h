@@ -341,8 +341,11 @@ typedef struct MOVContext {
     int fix_fmp4_fragment_info_calculation;
     int fix_seek_timestamp;
     int skip_log_fourcc;
+    int use_avio_read_packet2;
+    int disable_seek_back;
     int fix_ignore_fmp4_drm_seek;
     int enable_ffio_set_buf_size_opt;
+    int enable_trun_read_pts_opt;
 } MOVContext;
 
 int ff_mp4_read_descr_len(AVIOContext *pb);

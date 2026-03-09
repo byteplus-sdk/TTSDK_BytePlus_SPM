@@ -56,6 +56,7 @@ FOUNDATION_EXPORT const NSNotificationName TTVideoEngineAudioDeviceNotification;
 typedef NS_ENUM(NSInteger, TTVideoEngineCustomInfoKey) {
     TTVideoEngineCustomInfoKey_PlaySessionID_NSString,
     TTVideoEngineCustomInfoKey_VVData_Dic, // custom vv bury data, cover keys in oneplay
+    TTVideoEngineCustomInfoKey_Media_Content_Log,
 };
 
 /**
@@ -261,6 +262,24 @@ typedef void(^TTVideoURLRefreshCancelBlock)(void);
 - (void)videoEngine:(TTVideoEngine *)videoEngine
 loadStateDidChanged:(TTVideoEngineLoadState)loadState
               extra:(nullable NSDictionary<NSString *,id> *)extraInfo;
+
+/**
+ * @locale zh
+ * @type callback
+ * @brief 视频加载进度回调。
+ * @notes 播放器加载视频进度发生变化时 SDK 会触发此回调。您可以根据此回调显示加载的进度。
+ * @param videoEngine `videoEngine` 对象。
+ * @param progress 当前加载进度，progress  范围  progress > 0 && progress <1
+ */
+/**
+ * @locale en
+ * @type callback
+ * @brief Callback for loading progress change.
+ * @param videoEngine The `videoEngine` object.
+ * @param progress Current loading progress, progress > 0 && progress < 1
+ */
+- (void)videoEngine:(TTVideoEngine *)videoEngine
+    loadingProgress:(CGFloat)progress;
 
 /**
  * @locale zh
@@ -631,6 +650,20 @@ loadStateDidChanged:(TTVideoEngineLoadState)loadState
  */
 - (void)videoEngine:(TTVideoEngine *)videoEngine crosstalkHappen:(nullable NSDictionary *)info;
 
+/**
+ * @locale zh
+ * @type callback
+ * @brief 获取本地加密秘钥。
+ * @param videoEngine `videoEngine` 对象。
+ * @param key 加密 key
+ * @return 返回 Hls 机密秘钥:
+ *          {
+ *              @"key" : "xxx",   // NSData 类型
+ *              @"ret"   : 1          // 0-获取解密key失败（秘钥过期、无权限等），1-不需要解密key解密hls播放秘钥（原始秘钥），2-需要解密key解密hls播放秘钥；
+ *          }
+ */
+- (nullable NSDictionary *)videoEngineGetHLSPrivateEncryptParams:(TTVideoEngine *)videoEngine eKey:(SecKeyRef)eKey;
+
 @required
 
 /**
@@ -998,6 +1031,21 @@ loadStateDidChanged:(TTVideoEngineLoadState)loadState
  * @hidden (iOS)
  */
 @property (nonatomic, nullable, weak) id<TTVideoEngineVRDelegate> videoVRDelegate;
+
+/**
+ * @locale zh
+ * @brief 设置是否支持FairPlay离线播放：<br>
+ *        - YES: 使用默认/自行初始化的contentKeySessionDelegate播放。<br>
+ *        - NO:（默认）使用默认/自行初始化的resourceLoaderDelegate播放。
+ */
+/**
+ * @locale en
+ * @brief Set support FairPlay DRM offline enable or not:<br/>
+ *        - YES: Play using the default/self-initialized contentKeySessionDelegate.
+ *        - NO: (default) Play using the default/self-initialized resourceLoaderDelegate.
+ */
+@property (nonatomic, assign) BOOL failPlayOffline;
+
 /**
  * @locale zh
  * @hidden
@@ -1009,6 +1057,18 @@ loadStateDidChanged:(TTVideoEngineLoadState)loadState
  * @hidden (iOS)
  */
 @property (nonatomic, nullable, weak) id<AVAssetResourceLoaderDelegate> resourceLoaderDelegate;
+
+/**
+ * @locale zh
+ * @hidden
+ * @brief Compared with resourceLoader, contentKeySession can enable offline playback of FairPlay DRM. Set contentKeySessionDelegate for system player. FairPlay Drm with thirdparty KSM can use this delegate to transfer ckc
+ */
+/**
+ * @locale en
+ * @brief Compared with resourceLoader, contentKeySession can enable offline playback of FairPlay DRM. Set contentKeySessionDelegate for system player. FairPlay Drm with thirdparty KSM can use this delegate to transfer ckc
+ * @hidden (iOS)
+ */
+@property (nonatomic, nullable, weak) id<AVContentKeySessionDelegate> contentKeySessionDelegate;
 
 /**
  * @locale zh

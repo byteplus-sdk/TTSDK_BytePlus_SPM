@@ -215,6 +215,8 @@ FOUNDATION_EXPORT NSString *kTTVideoEngineCodech266;
 - (NSDictionary *)videoEngineUrlInfoToDict;
 - (void)parseMediaDict:(NSDictionary *)mediaDict DEPRECATED_MSG_ATTRIBUTE("Not supported");
 
+- (void)extendVideoUrlParams:(NSDictionary *)extendParams;
+
 - (instancetype (^)(NSNumber *))setVHeight;
 - (instancetype (^)(NSNumber *))setVWidth;
 - (instancetype (^)(NSNumber *))setSize;
@@ -374,7 +376,7 @@ FOUNDATION_EXPORT NSString *kTTVideoEngineCodech266;
 @property (nonatomic, assign) BOOL                    enableSSL;
 @property (nonatomic, assign, readonly) BOOL          hasExpired;
 @property (nonatomic, nullable, strong) NSString     *refString;
-@property (nonatomic, nullable, strong) NSDictionary *params;
+@property (nonatomic, nullable, copy) NSDictionary *params;
 @property (nonatomic, nullable, strong) NSMutableArray *subtitleIDs;
 @property (nonatomic, nullable, copy) NSString       *fallbackAPI;
 @property (nonatomic, nullable, copy) NSString       *keyseed;
@@ -427,7 +429,9 @@ FOUNDATION_EXPORT NSString *kTTVideoEngineCodech266;
                                  mediaType:(NSString *)mediaType
                                     params:(NSDictionary *)params;
 
-- (nullable TTVideoEngineURLInfo *)videoInfoForType:(TTVideoEngineResolutionType)type mediaType:(nullable NSString *)mediaType otherCondition:(nullable NSMutableDictionary *)searchCondition;
+- (nullable TTVideoEngineURLInfo *)videoInfoForType:(TTVideoEngineResolutionType)type
+                                          mediaType:(nullable NSString *)mediaType
+                                     otherCondition:(nullable NSDictionary *)searchCondition;
 - (nullable NSArray *)codecTypes;
 - (nullable NSString *)videoType;
 - (NSArray<NSNumber *> *)supportedResolutionTypes;
@@ -446,6 +450,8 @@ FOUNDATION_EXPORT NSString *kTTVideoEngineCodech266;
 - (NSMutableDictionary *)toMediaInfoDict;
 - (NSString *)toMediaInfoJsonString;
 - (void)parseMediaDict:(NSDictionary *)mediaDict DEPRECATED_MSG_ATTRIBUTE("Not supported");
+
+- (void)extendVideoUrlParams:(NSDictionary *)extendParams;
 
 - (instancetype (^)(NSString *))setVideoID;
 - (instancetype (^)(NSString *))setBusinessID;

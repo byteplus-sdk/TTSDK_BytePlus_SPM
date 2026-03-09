@@ -6,159 +6,15 @@
 	<dict>
 		<key>Headers/CommonMacros.h</key>
 		<data>
-		QkUeYkFjAj77rwnjiDYOuVFIoI8=
-		</data>
-		<key>Headers/LCAudioEffect.h</key>
-		<data>
-		ldPryPTbc8BMKfjTQVZWzww/N+A=
-		</data>
-		<key>Headers/LCAudioKTVEffect.h</key>
-		<data>
-		IgkffpwBDaqMqu7viog3tRiuYHI=
-		</data>
-		<key>Headers/LCAudioMixer.h</key>
-		<data>
-		XxObgQjzIhydjHEAvHMwQV6XQQM=
-		</data>
-		<key>Headers/LCAudioScore.h</key>
-		<data>
-		4M40TQbHD0LINoskD1R/VNeSjdA=
-		</data>
-		<key>Headers/LCIHelper.h</key>
-		<data>
-		uGItndk1VFEc3TtUhudvb1RXzew=
-		</data>
-		<key>Headers/LCInteractRender.h</key>
-		<data>
-		YpPoaycO8B0s8HWKHErICZjRTo4=
-		</data>
-		<key>Headers/LCKaraokeMovie.h</key>
-		<data>
-		YQD3SMZ8OMO8JZmsDf6ZYsTiU54=
-		</data>
-		<key>Headers/LCScreenRecorder.h</key>
-		<data>
-		wv54JEQDOBqC0VduboYam0oRftk=
-		</data>
-		<key>Headers/LCStreamingDisplayInfo.h</key>
-		<data>
-		Llbt6ntAT4HnjYReSakrkaBuUlQ=
-		</data>
-		<key>Headers/LSEffectTrackHandleProtocol.h</key>
-		<data>
-		AFofjyF7tPMSfCa6DQ9e0vrkkgo=
-		</data>
-		<key>Headers/LSLiveAudioBufferUtils.h</key>
-		<data>
-		V9HWeAZBYlsf2FGISUaRD/ekAO8=
-		</data>
-		<key>Headers/LSLiveAudioConverter.h</key>
-		<data>
-		6QSl6X6fD8/VY/ZK/x80pPRzH3Q=
-		</data>
-		<key>Headers/LSLiveAudioEffect.h</key>
-		<data>
-		k6EoBFl80AIzqr+edMsgS+LaUAk=
-		</data>
-		<key>Headers/LSLiveAudioEffectFormat.h</key>
-		<data>
-		ZSxt3FDSR1uLQfAQezp1MlVqftA=
-		</data>
-		<key>Headers/LSLiveAudioUnitProcess.h</key>
-		<data>
-		zaErX5NlIpuDund6c3Y7dhP7PHo=
-		</data>
-		<key>Headers/LSMacros.h</key>
-		<data>
-		uia9Fri7hrenAdtxmzp9fR5sTF4=
-		</data>
-		<key>Headers/LSRecorderDefine.h</key>
-		<data>
-		Fr1hz2YmFzeOW5p1KWqGCl0g0J4=
-		</data>
-		<key>Headers/LiveAudioConfiguration.h</key>
-		<data>
-		eryIMslpHvxYYkaKGV91uQl+7mU=
-		</data>
-		<key>Headers/LiveCore+Capture.h</key>
-		<data>
-		ygKcZwLbtrBwTUF1iTDqkIft/tw=
-		</data>
-		<key>Headers/LiveCore+DisplayInfo.h</key>
-		<data>
-		kUujHgEPoylFhm9EWx90Lly4yUw=
-		</data>
-		<key>Headers/LiveCore+KTV.h</key>
-		<data>
-		AJaO40HSF0w3kKarlsgLcd+D9Po=
-		</data>
-		<key>Headers/LiveCore+KaraokeMovie.h</key>
-		<data>
-		3BrJbiV8Bs2NhIuNGnFSrPDYRHs=
-		</data>
-		<key>Headers/LiveCore.h</key>
-		<data>
-		+ZnRVksc7P37m8svJVdVn6x1BKE=
-		</data>
-		<key>Headers/LiveCoreCamera.h</key>
-		<data>
-		cmB68YstZv5hp9F7smAfr48xyKY=
-		</data>
-		<key>Headers/LiveStreamCapture+OutAuxStream.h</key>
-		<data>
-		EE/wzdex/geM/FCgNECa+X4rKUI=
-		</data>
-		<key>Headers/LiveStreamCapture.h</key>
-		<data>
-		LR6CCzKUwaQQ4h8Gmy8EQDyLfjY=
-		</data>
-		<key>Headers/LiveStreamConfiguration.h</key>
-		<data>
-		UBd9MQKIp9a1caQ8jFJeTP3M1kI=
-		</data>
-		<key>Headers/LiveStreamDefines.h</key>
-		<data>
-		cO3sQbEoCmFxfuN9082LziVVFQY=
-		</data>
-		<key>Headers/LiveStreamEffectDefines.h</key>
-		<data>
-		LRX3SzIyJu9GvjfH1hYyMLKvQyM=
-		</data>
-		<key>Headers/LiveStreamHelper.h</key>
-		<data>
-		VZ1wQ1C5PcFdpV/Fr5oDUCzCPHQ=
-		</data>
-		<key>Headers/LiveStreamLibrary.h</key>
-		<data>
-		DM79r6aBTbvMNRbU1xu9wMoN7d4=
-		</data>
-		<key>Headers/LiveStreamLinkInfo.h</key>
-		<data>
-		xappDynHIH2pAD3as/6dC+yJ3Kg=
-		</data>
-		<key>Headers/LiveStreamMediaSource.h</key>
-		<data>
-		FjlMMIdbJgLTdPY1oyQKdXaJIEY=
-		</data>
-		<key>Headers/LiveStreamMultiTimerManager.h</key>
-		<data>
-		E93DTv1uRKaExFEJTYGn2/CSIrI=
-		</data>
-		<key>Headers/LiveStreamRawDataHelper.h</key>
-		<data>
-		bNeOEl9DNstvdF6/n+xM6fF5Apk=
-		</data>
-		<key>Headers/LiveStreamSession.h</key>
-		<data>
-		FYC5E8KyH6rGQeHxtWgYVv06QCA=
+		AAxzbKgOFeCPbNZYPgx0RCnQ2Eg=
 		</data>
 		<key>Headers/TTSDKLivePush.h</key>
 		<data>
-		lAeNEiSwI7Nv8KGyqmQd2lsCjTc=
+		98Ltl5AY7gIzOZ73qTepF93Acs4=
 		</data>
 		<key>Headers/VeLiveDeviceManager.h</key>
 		<data>
-		V2DVPtqT9G71PNuve3rdKRjSYoE=
+		sg4TW5/DUOvolFdv36sbavY5cLQ=
 		</data>
 		<key>Headers/VeLiveFileRecorderManager.h</key>
 		<data>
@@ -170,11 +26,11 @@
 		</data>
 		<key>Headers/VeLiveMixerManager.h</key>
 		<data>
-		kUH1s0GAA08OClezC9ZGbUqeFsE=
+		4F8p6nJsUfmqfodvWCukVC/dR+g=
 		</data>
 		<key>Headers/VeLivePropertyDef.h</key>
 		<data>
-		VZwTwH4HPR1TdRBGtAuMS4kLSWk=
+		ECJUOSHtNlqzG2qiHlE3zG0Pc1E=
 		</data>
 		<key>Headers/VeLivePusher+ScreenCapture.h</key>
 		<data>
@@ -182,15 +38,15 @@
 		</data>
 		<key>Headers/VeLivePusher.h</key>
 		<data>
-		z/szhlqdkp4G3issfAQPo1Vo/Qc=
+		LmzfFFO8cWhf6GXcSTRytp6d46c=
 		</data>
 		<key>Headers/VeLivePusherConfiguration.h</key>
 		<data>
-		+bNJgcxXeAPg3zRUCnEa43BZKWU=
+		Ty+rV3XiGq1XY3kHE3VgeCTkRuo=
 		</data>
 		<key>Headers/VeLivePusherDef.h</key>
 		<data>
-		YbWUdBKtuV4ovamCIwN4gO6Z1kQ=
+		MtOlt5hVVkqN2P00V3m8O1Vrqac=
 		</data>
 		<key>Headers/VeLivePusherObserver.h</key>
 		<data>
@@ -202,7 +58,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		Q86Y+p28KenBQw+/o2uO3lb9448=
+		jy+saxnjXDYOMJUd/elKA22IxLU=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -215,273 +71,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			5p8pBZVMxh9pI1ZDqcPbcquJsf21AXhyTidq/C29KMc=
-			</data>
-		</dict>
-		<key>Headers/LCAudioEffect.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			IML7szrqBQn+Ns5NSHDTd/EXlopf/1hprLQyIpggJwg=
-			</data>
-		</dict>
-		<key>Headers/LCAudioKTVEffect.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			wE54jLvdcxos7PeNMWK5KOszn5k7qTuAxW+T4/s3BTE=
-			</data>
-		</dict>
-		<key>Headers/LCAudioMixer.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			IMbi+F4DUdyvbBm+F/Q+d9TrIqSma3PEaHcl0tTrFA4=
-			</data>
-		</dict>
-		<key>Headers/LCAudioScore.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			JKs6wW87FrQcZ5mSntv5cBwvmjj5Q8mkqeIzoMSLd00=
-			</data>
-		</dict>
-		<key>Headers/LCIHelper.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			WV48Pql34S09DU6CFpdfkAzvdME4tEAM4X53DAgpDig=
-			</data>
-		</dict>
-		<key>Headers/LCInteractRender.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			S03buXkXemOhoaaXA9WdbGuX+XSPtOU+AUBmdMohoQk=
-			</data>
-		</dict>
-		<key>Headers/LCKaraokeMovie.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ZmCmytuhQDIdqz2fobkgQ5FCUILPZB3aNgQ7v040wQw=
-			</data>
-		</dict>
-		<key>Headers/LCScreenRecorder.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			9ZD03hvV65esGs8kbWfCBo84Wx9gK5tCySpObn02zY8=
-			</data>
-		</dict>
-		<key>Headers/LCStreamingDisplayInfo.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			95/s4l5g9oj2PbkS09/a8dhnhz9T3n9QgNQqwcv1PhU=
-			</data>
-		</dict>
-		<key>Headers/LSEffectTrackHandleProtocol.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			N+93PBvws9/fD/X/6Xbe61v4lsJscI8fxA474VEIDLM=
-			</data>
-		</dict>
-		<key>Headers/LSLiveAudioBufferUtils.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			BDcZvqO68HygtiI/gzr4pJU1w9JTm4YJqUlol5nJDLE=
-			</data>
-		</dict>
-		<key>Headers/LSLiveAudioConverter.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			KqeQb1C3KYr1VpEaxm99dIhJ1qiiowlyo9cfvyUK74k=
-			</data>
-		</dict>
-		<key>Headers/LSLiveAudioEffect.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			IKn8zWfiwni4X44JGUBRSZp+Ng3Vku69JLAIvHOnF4M=
-			</data>
-		</dict>
-		<key>Headers/LSLiveAudioEffectFormat.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			buzna+EjwmnAGu9weaepjRly+KrNz8KAs9kZ6xOLxvk=
-			</data>
-		</dict>
-		<key>Headers/LSLiveAudioUnitProcess.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			hHe8/Js2FqXiOKigOwz2wFNAyR6XIhig3O8egb0yOdU=
-			</data>
-		</dict>
-		<key>Headers/LSMacros.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			TkFAsL7zSqw29gcj4gEW1d4JBfO4Qz1lCUXecn6s0zk=
-			</data>
-		</dict>
-		<key>Headers/LSRecorderDefine.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			gXX9/vNgSluTTEuRxMwbLWwOAtBXqz47lhOo6bcyaTk=
-			</data>
-		</dict>
-		<key>Headers/LiveAudioConfiguration.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			V15Z6ZUwdpxChAgP5S2IzM5H7zUTyLvQ7d+k9Ld0XCQ=
-			</data>
-		</dict>
-		<key>Headers/LiveCore+Capture.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			S9vvtdZglgEdpIipBOZM0YzyHGXs43JQaeTtmaNvmhU=
-			</data>
-		</dict>
-		<key>Headers/LiveCore+DisplayInfo.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			m4+y3NWbcw5L8dGW8f3UwbzDUpYnIfvgvH/B4/hYOm0=
-			</data>
-		</dict>
-		<key>Headers/LiveCore+KTV.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			UrcxLO6SSPNCXfHrjfaCugCmgz8ElOrE0klvanPHQ08=
-			</data>
-		</dict>
-		<key>Headers/LiveCore+KaraokeMovie.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			6Km4RiVAVRaoqy0lXjFJ7K7RLYC2+gdQjmlsj1GhVGw=
-			</data>
-		</dict>
-		<key>Headers/LiveCore.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			pdVziCLeXP1FBfPW9b/QDmnUlxp5YkQek3nBJzA53I8=
-			</data>
-		</dict>
-		<key>Headers/LiveCoreCamera.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Uc0MZlfLGtnIvZU1SwWnlgjJUiphg2NOm+4wpSN83o4=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamCapture+OutAuxStream.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			bmwp4Vn+6SHkN8qjEcPkgrXUUMoa5gV85fYk8hMald4=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamCapture.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ipsZkJLAiCgzdjQxnqiOW/ZG5QzYhkaKASf/PqWawJw=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamConfiguration.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			HDmL60TfoRybNqQQx9eMhiRQRakvz4Vj4cX76bUnPEg=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamDefines.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			wEqJedt+9F/7c+15nE6lpNaZf27SUU//BEIJk5NLrGs=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamEffectDefines.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			xQwrTx6IKw1oOl2yurUMT5yEkSw0jmJ1LtilFtQ7mqU=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamHelper.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			jF0czGjtmXj6RkHSZdnZs0Yx4j98fPpoJV7Z8Ad0nkA=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamLibrary.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			GEaLx/otJcQ/3tj9qVkmGTTIcVt1edkbzBXDZ9N3piE=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamLinkInfo.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			ngAcaAtkBqo2exwKE3uMGszFnUDK1K6YboBiKJShQBs=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamMediaSource.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			NCKTeUZpTYvEQKWvbvBeMKNuDDhnoad0nZe4sAhBHqQ=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamMultiTimerManager.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			gSWV1P6j7HoULY2Wo2A8GhSH//a4/8TpwY9qMkzxmAs=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamRawDataHelper.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			/S6tq6D+7EPgXb3A+EDSbzh4iWwAizheVSxflJq45Lo=
-			</data>
-		</dict>
-		<key>Headers/LiveStreamSession.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			CDFzV/OHX7QN6ssXSnkotczUJuuPen0IrsUSZYj2T7Q=
+			7xQUgzmX6TLwicKXLaFDCkjGhMs7dxJL7OZJhG3PICc=
 			</data>
 		</dict>
 		<key>Headers/TTSDKLivePush.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			NSYAXX2XWZLfmvNqyl9Po15nu/cGO6M9fHRIRY51y8g=
+			sCAInL89RhYbFn1JB8SkY0lS+YOAK6zygiWLxskYXu4=
 			</data>
 		</dict>
 		<key>Headers/VeLiveDeviceManager.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UKM17ozROgJ1ppM/x5s/y6+ZCxmQUaC9lWPurY/2yv8=
+			xQ0QHrtpiMxfpm1xB17lsZPjbO+ySsq50064yy2PZfc=
 			</data>
 		</dict>
 		<key>Headers/VeLiveFileRecorderManager.h</key>
@@ -502,14 +106,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			WBzEPXZ/O+l6UYy8fPhGv+Np3wWu+xXeAATCm0rPl3M=
+			eaA9v2loF3Aa0YVz+Q0Z+ujSpNaOCNh04QYk3JBtJHs=
 			</data>
 		</dict>
 		<key>Headers/VeLivePropertyDef.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f2vXl4zzq+7hEXIyr3QXXdGxHfSuZCq2jl2NA1zPmm8=
+			dUKsBUQduJ1c9Xdit/OHHcyaqq8t3+TP8XBlZnoHr5k=
 			</data>
 		</dict>
 		<key>Headers/VeLivePusher+ScreenCapture.h</key>
@@ -523,21 +127,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZOTQJegBjFVWONH7jaWCwFNsfhjh7jL2evUfkwBI0wE=
+			PlAwxP/lFHYVwW3HV0x2bO98Wb2sIvopQYfjtfPUans=
 			</data>
 		</dict>
 		<key>Headers/VeLivePusherConfiguration.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1D4bmype7tI0043T+BfVnbMKEJ8aYfJLBSRoBXTaeAY=
+			xL4SHHqBQZlBah5sspFMr5d4QdClz6Qold4ENkpaiAA=
 			</data>
 		</dict>
 		<key>Headers/VeLivePusherDef.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			s6nU8HfGL1ccLae66n2EkurTwHnrAH8UkrCLW39xBiw=
+			AOndHgWf7SZnhtbBY4jxj8zWVkcmDbCPdW90RhE8zvI=
 			</data>
 		</dict>
 		<key>Headers/VeLivePusherObserver.h</key>

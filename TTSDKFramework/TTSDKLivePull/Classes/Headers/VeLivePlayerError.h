@@ -215,15 +215,173 @@ typedef NS_ENUM(NSInteger, VeLivePlayerErrorCode) {
      */
     VeLivePlayerLicenseUnsupportedH265 = -308,
     
-    /** 
+    /**
      * @locale zh
-     * @brief 播放器不支持清晰度的切换。
+     * @brief 该台设备系统版本不支持锐化能力；如果有疑问，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=3&SubProductID=P00000076&FlowKey=owVvVTNjDkRmjctcsyNW)。
+     */
+    /**
+     * @locale en
+     * @brief The device model does not support sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     */
+    VeLivePlayerErrorSharpenDeviceUnsupported = -309,
+    
+    /**
+     * @locale zh
+     * @brief 当前分辨率高于锐化的最大分辨率限制。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     */
+    /**
+     * @locale en
+     * @brief The current resolution exceeds the upper limit allowed for sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     */
+    VeLivePlayerErrorSharpenResolutionUnsupported = -310,
+    
+    /**
+     * @locale zh
+     * @brief 当前帧率高于锐化的最大帧率限制。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     */
+    /**
+     * @locale en
+     * @brief The current frame rate exceeds the upper limit allowed for sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     */
+    VeLivePlayerErrorSharpenFpsUnsupported = -312,
+    
+    /**
+     * @locale zh
+     * @brief 锐化初始化失败。请检查锐化参数配置正确性和版本兼容性，如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     */
+    /**
+     * @locale en
+     * @brief Fails to initialize sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support if the error persists.
+     */
+    VeLivePlayerErrorSharpenInitFail = -313,
+    
+    /**
+     * @locale zh
+     * @hidden
+     * @brief 您使用的基础版 License 暂不支持 H266 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
      */
    /**
     * @locale en
-    * @brief The player does not support switching of definition.
+    * @hidden
+    * @brief The SDK license does not provide support for the H266 feature.
     */
-    VeLivePlayerErrorNotSupportResolutionSwitch = -310,
+    VeLivePlayerErrorLicenseUnsupportedH266 = -314,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持 ABR 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the ABR feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedABR = -315,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持 DRM 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the DRM feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedDRM = -316,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持 SEI 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the SEI feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedSEI = -317,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持超分能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the Super Resolution feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedSuperResolution = -318,
+
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持锐化能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the sharp feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedSharpen = -319,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持 Quic 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the Quic feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedQUIC = -320,
+    
+    
+    /**
+     * @locale zh
+     * @hidden
+     * @brief 您使用的基础版 License 暂不支持 CMAF 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @hidden
+    * @brief The SDK license does not provide support for the CMAF feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedCMAF = -321,
+
+    /**
+     * @locale zh
+     * @hidden
+     * @brief 您使用的基础版 License 暂不支持 DASH 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @hidden
+    * @brief The SDK license does not provide support for the DASH feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedDASH = -322,
+
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持 RTM 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the RTM feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedRTM = -323,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持主备流能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the main backup feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedMainBackup = -324,
+    
+    /**
+     * @locale zh
+     * @brief 您使用的基础版 License 暂不支持 flv 低延迟能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     */
+   /**
+    * @locale en
+    * @brief The SDK license does not provide support for the flv low latency feature.
+    */
+    VeLivePlayerErrorLicenseUnsupportedFLVLowLatency = -325,
 
     /**
      * @locale zh
@@ -244,6 +402,16 @@ typedef NS_ENUM(NSInteger, VeLivePlayerErrorCode) {
      * @brief Fails to generate Server Playback Context (SPC)
      */
     VeLivePlayerDRMFetchSPCFailed = -401,
+    
+    /**
+     * @locale zh
+     * @brief 播放器不支持清晰度的切换。
+     */
+   /**
+    * @locale en
+    * @brief The player does not support switching of definition.
+    */
+    VeLivePlayerErrorNotSupportResolutionSwitch = -510,
     
     /**
      * @locale zh

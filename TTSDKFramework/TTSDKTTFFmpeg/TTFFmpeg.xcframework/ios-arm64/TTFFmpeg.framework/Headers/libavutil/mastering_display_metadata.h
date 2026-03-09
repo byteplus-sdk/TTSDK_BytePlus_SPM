@@ -116,13 +116,13 @@ typedef struct AVContentLightMetadata {
  */
 AVContentLightMetadata *av_content_light_metadata_alloc(size_t *size);
 
-///**
-// * Allocate a complete AVContentLightMetadata and add it to the frame.
-// *
-// * @param frame The frame which side data is added to.
-// *
-// * @return The AVContentLightMetadata structure to be filled by caller.
-// */
-//AVContentLightMetadata *av_content_light_metadata_create_side_data(AVFrame *frame);
+/**
+* Allocate a complete AVContentLightMetadata and add it to the frame.
+*
+* @param frame The frame which side data is added to.
+*
+* @return The AVContentLightMetadata structure to be filled by caller.
+*/
+AVContentLightMetadata *av_content_light_metadata_create_side_data(AVFrame *frame);
 
 #endif /* AVUTIL_MASTERING_DISPLAY_METADATA_H */

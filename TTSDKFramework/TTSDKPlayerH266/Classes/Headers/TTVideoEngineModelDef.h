@@ -478,6 +478,7 @@ NS_INLINE NSDictionary *TTVideoEngineDefaultVideoResolutionMap(void) {
                                   @"4k 50fps":@(TTVideoEngineResolutionType4K_50F),
                                   @"4k 60fps":@(TTVideoEngineResolutionType4K_60F),
                                   @"4k 120fps":@(TTVideoEngineResolutionType4K_120F),
+                                  @"1440p":@(TTVideoEngineResolutionType2K),
                                   };
     });
     return s_video_resolution_map;

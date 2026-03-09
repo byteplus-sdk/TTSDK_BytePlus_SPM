@@ -311,6 +311,31 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * @locale zh
  * @type api
+ * @brief 获取指定镜像类型和采集类型下的视频镜像状态。适用于主播需要了解当前镜像状态的场景，例如直播前确认预览画面是否符合预期。
+ * @list VeLivePusher
+ * @order 9
+ * @param mirrorType 镜像类型。详细信息请参见 [VeLiveVideoMirrorType](147521#VeLiveVideoMirrorType)。
+ * @param captureType 视频采集类型。详细信息请参见 VeLiveVideoCaptureType{@link #VeLiveVideoCaptureType}。
+ * @return 视频镜像状态。
+ *     - `YES`：已开启镜像。
+ *     - `NO`：未开启镜像。
+ */
+/**
+ * @locale en
+ * @type api
+ * @brief Gets the video mirror status for a specific mirror type and capture type. Suitable for scenarios where the host needs to know the current mirror status, such as confirming whether the preview screen meets expectations before going live.
+ * @param mirrorType Mirror type. See [VeLiveVideoMirrorType](broadcast-sdk-for-android-type-definition#VeLiveVideoMirrorType) for details.
+ * @param captureType Video capture type. See [VeLiveVideoCaptureType](broadcast-sdk-for-android-type-definition#VeLiveVideoCaptureType) for details.
+ * @list VeLivePusher
+ * @order 9
+ * @return Mirror status.
+ *     - `YES`: Mirror is enabled.
+ *     - `NO`: Mirror is disabled.
+ */
+- (BOOL)isMirror:(VeLiveVideoMirrorType)mirrorType captureType:(VeLiveVideoCaptureType)captureType;
+/**
+ * @locale zh
+ * @type api
  * @brief 开始推流。
  * @list VeLivePusher
  * @order 24
