@@ -517,8 +517,10 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeyPlayerNetworkQualityVarString_NSString = 522,
     /** Set the mdl speed measurement interval */
     VEKKeyPlayerNetSpeedUpdateInterval_NSInteger = 523,
-    
     VEKKeyEnableHLSProxyForVV_BOOL               = 524,
+    VEKKeySetTraceIDForHLSProxyExchangeUrl       = 525,
+    VEKKeyForceUseHLSProxy                       = 526,
+    VEKKeyEnableDashProxyForVV_BOOL              = 527,
     /// DNS
     VEKKeyDNS                                      = 1 << 10,
     /* Use player DNS resolver switch. */
@@ -541,11 +543,12 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeySpecialFuncitonType_NSInteger         = 1041,
     VEKKeyIsBmfFlexSrMode                       = 1042,
     VEKKeyIsEnableStreamInaccStartOpt_BOOL      = 1043,
-    
+    VEKKeyIsEnableOptCodecReport_BOOL           = 1046,
     VEKKeyIsEnableThreadPriority_BOOL           = 1047,
     VEKKeyIsEnableThreadPriorityValue_NSInteger = 1048,
     VEKKeyPlayerEnableAutoSelectBitrate_BOOL    = 1049,
     VEKKeyStrategyEnableMasterM3u8ABR_BOOL      = 1050,
+    VEKKeyStrategyEnableMasterM3u8SelectStreamByBandwidthOnly_BOOL = 1051,
 
     /// Cache
     VEKKeyCache                                    = 1 << 11,
@@ -648,6 +651,14 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeyIsVideoProcessorIsPlayInHDR_NSInterger     = (1 << 14) + (1 << 13) + 18,
     /// enable hls proxy for vv
     VEKKeyEnableHLSProxyControlForVV_BOOL            = (1 << 14) + (1 << 13) + 19,
+    
+    VEKKeyDASHProxyProtocolEnable_BOOL                = (1 << 14) + (1 << 13) + 20,
+    /// enable master m3u8 auto startup bitrate selection
+    VEKKeyMasterm3u8AutoStartupBitrateSelectionEnable_BOOL = (1 << 14) + (1 << 13) + 21,
+    /// enable hls custom key encrypt
+    VEKKeyHLSCustomKeyEncryptEnable_BOOL               = (1 << 14) + (1 << 13) + 22,
+    
+    VEKKeyIsSkipDownloaderStartupCheck_BOOL            = (1 << 14) + (1 << 13) + 23,
     ///
     ///
     ///tob end
@@ -806,6 +817,15 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeyIsEnableVtbIgnoreHDRBadDataErr          = 42858,
     VEKKeyIsDecodeMalFunctionErrorIgnore          = 42866,
     VEKKeyIsEnableMetalLayerColorSpaceSetupWait   = 42878,
+    VEKKeyIsEnableUpdatePercentOpt                = 42898,
+    VEKKeyIsEnableUpdatePercentPtsInterval        = 42899,
+    VEKKeyIsEnableUpdatePercentMinTimeInterval    = 42900,
+    VEKKeyIsEnableAudioSpatialMixer               = 43405,
+    VEKKeyIsEnableVideoOnlyRenderOpt              = 46488,
+    VEKKeyIsSpatialMixerFullRetryCount            = 46489,
+    VEKKeyIsEnableAudioDiscontinuityOptimize      = 46490,
+    VEKKeyIsHLSEnableInterceptPngBefore           = 46491,
+    VEKKeyIsEnableHLSFMP4OPTSI                    = 46492,
     VEKKeyIsEnableHlsStuckOptimize                = 46494,
     VEKKeyIsEnableGetHDRStatus                    = 46495,
     VEKKeyIsDefaultShowSubtitleIndex              = 46496,
@@ -814,7 +834,8 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeyIsSeekEndFFMPEGThresholdSI              = 46499,
     VEKKeyIsAllowBufferProcessProtoNameSI         = 46500,
     VEKKeyIgnoreFMP4DRMSeek                       = 46501,
-
+    VEKKeyIsTryFixSoftOldMemCopyFatal             = 47001,
+    VEKKeyIsEnableVoiceBlockOpt                   = 49064,
     VEKKeyDirIntMaxGuard_NSInteger              = 49999,
     // dynamic set / player core (VEKKeyDirIntMinGuard_NSInteger + TTPlayerPreDynamicDiv + x)
     VEKKeyIsEnableMetalViewDoubleBuffering = 50057,
@@ -1121,6 +1142,7 @@ typedef NS_ENUM(NSInteger,VEKFilterType) {
     VEKFilterTypeBefComposer,
     VEKFilterTypeBmfVQScore,
     VEKFilterTypeBmfBnBalance,
+    VEKFilterTypeVPBnBalance,
     VEKFilterTypeHDR2SDR,
     VEKFilterTypeMax,
 };

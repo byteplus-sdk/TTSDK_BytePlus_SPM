@@ -406,7 +406,8 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsModuleName = 510,
     KeyIsHLSProxyRegisterNativeHandle = 511,
     keyIsHLSProxyNativeHandleStatus = 512,
-    
+    KeyIsDashProxyRegisterNativeHandle = 513,
+    keyIsDashProxyNativeHandleStatus = 514,
     //blue tooth opt
     KeyISOptBlueToothRenderSync        = 530,
     KeyISVoiceWriteTimeoutMultiple     = 531,
@@ -428,7 +429,7 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsRtcAnswerRecvTime              = 555,
     KeyIsRtcStartTime                   = 556,
     KeyIsRtcStatInfo                    = 557,
-    KeyIsRtcSessionId                   = 558,
+    KeyIsRtcStartPlayStatsInfo          = 558,
     KeyIsRtcFallbackThreshold           = 559,
     KeyIsRtcTimimgInfo                  = 561,
     KeyIsRtcPlayVideoRenderSeries       = 562,
@@ -595,7 +596,7 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsSRShortDimensionLowerBound = 908,
     KeyIsSRShortDimensionUpperBound = 909,
     KeyIsFilePlayNoBuffering       = 910,
-    KeyIsEnableDisplayP3           = 911,
+    KeyIsEnableDisplayP3           = 911, //Deprecated
     KeyIsEnableVideoTimestampMonotonic = 912,
     KeyIsEnableThreadPriority       = 913,
     KeyIsThreadPriorityValue        = 914,
@@ -730,6 +731,7 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsFormaterCurrentPts = 1033,
     KeyIsAudioRenderCurrentPts = 1034,
     KeyIsAVJitterBufferLevelInMs = 1035,
+    KeyIsFormaterCurrentAudioPts = 1036,
     
     KeySpecialFuncitonType   = 1041,
     KeyIsVC2AdspLibraryPath  = 1042,  // deprecated
@@ -855,7 +857,7 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsProcessorEffectGetScaleType = 2010,
     KeyIsProcessorEffectGetActuallyValid = 2011,
     KeyIsProcessorEffectGetOSViewIsVaild = 2012,
-    KeyIsRenderViewDrawableSize = 2013,
+    KeyIsRenderViewDrawableSize = 2013,//Deprecated
     KeyIsRenderPausedInActive   = 2014,
     KeyIsProcessorMainProErrorCode = 2015,
     KeyIsProcessorRealUseFilterChain = 2016,
@@ -867,14 +869,14 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsNextDrawableTooLong = 2022,
     KeyIsSRWRatio = 2023,
     KeyIsSRHRatio = 2024,
-
-    
-    
-    
+    KeyIsRenderViewDrawableSizeW = 2025,
+    KeyIsRenderViewDrawableSizeH = 2026,
+        
     KeyIsProcessorEffectEnableHDR2SDR = 2027,
     KeyIsHDRSource                    = 2028,
     KeyIsPlayInHDRMode                = 2029,
-    
+
+
     KeyIsProcessorLogLevelPrint = 2100,
     KeyIsProcessorLogLevelCallback = 2101,
     KeyIsProcessorLogErrorCallbackFirstOnly = 2102,
@@ -897,6 +899,9 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsDashLastVSwitchTime = 2512,
     KeyIsDashAvgVSwitchLatency = 2513,
     KeyIsDashVideoDemuxReadDur = 2514,
+    KeyIsAudioXByteAudioTunerType = 2515,
+    KeyIsAudioXByteAudioTunerDesc = 2516,
+    KeyIsAudioXEnableYggdrasil = 2517,
     
     // bmf model download
     KeyIsBmfSRDownloadSuccessRate        = 2600,
@@ -933,6 +938,9 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsVideoRealRotation       = 2712,
     KeyIsVideoRealMirror        = 2713,
     
+    //audioX
+    KeyIsAudioXYggModelPath     = 2750,
+    
     
     KeyIsSupportMVHevcVideo = 7000,
 
@@ -944,6 +952,8 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     keyIsAudioOutletDBValue        = 10100,
     keyIsAudioRMSMonitorEnable      = 10101,
     keyIsAudioDecoderDBValue       = 10102,
+    keyIsAudioOutletDBList        = 10200,
+    keyIsAudioDecoderDBList       = 10201,
 
     // LoudnessStrategy3 related
     KeyIsAudioLoudnessStrategy3NoiseGateCompressRatio = 10103,
@@ -957,7 +967,11 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsAudioLoudnessStrategy3GainSmoothingInSeconds = 10115,
     KeyIsAudioLoudnessStrategy3LimiterMakeupGain = 10116,
     KeyIsAudioLoudnessStrategy3MaxGain = 10117,
-    
+
+    // tob
+    KeyIsAutoSelectAdditionSubtitle   = 20000,
+    KeyIsGetTTPlayerNativeHandle      = 20001,
+
     // audio watermark event
     KeyIsAudioWaterMarkWoking = 37029,
     KeyIsAudioWaterMarkErrorCode = 37030,
@@ -965,9 +979,9 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     
     // audio soft gain
     KeyIsAudioSoftGain = 37032,
-
-    // tob
-    KeyIsAutoSelectAdditionSubtitle   = 20000,
+    
+    // audio stereo playback
+    KeyIsAudioStereoPlaybackParameterUpdated = 37040,
 
     /// Direct Int Option set Before prepare
     ///
@@ -1110,7 +1124,7 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsSampleBufferWriteInMainThread  = 42041,
     KeyIsDashEnableAsyncDownload        = 42042,
     KeyIsEnableVPRGBToYUVOnceHandle = 42047,
-    KeyIsEnableDisplayP3NV12        = 42052,
+    KeyIsEnableDisplayP3NV12        = 42052, //Deprecated
     KeyIsOptSoftStride              = 42059,
     KeyIsEnableVodVideoRenderStall  = 42064,
     KeyIsFormaterSleepDuration      = 42072,
@@ -1129,6 +1143,7 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsHDRAutomaticIdentification       = 42116,
     KeyIsEnableOptInaccStart              = 42119,
     KeyIsEnableOptSeekClk                 = 42120,
+    KeyIsFixEndStartTime                  = 42121,
 
     KeyIsEnableSoftDecodeSnapshot         = 42190,
     
@@ -1156,8 +1171,13 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsVideoProcessorEnableRWLock       = 42883,
     KeyIsEnableVPDirectScreen         = 42892,
     KeyIsEnableVPBnFirstFrame           = 42893,
+    KeyIsEnableUpdatePercentOpt = 42898,
+    KeyIsEnableUpdatePercentPtsInterval = 42899,
+    KeyIsEnableUpdatePercentMinTimeInterval = 42900,
+    KeyIsEnableVPBnAdjustOrder = 42902,
     
     KeyIsRadioModeVideoHurryThreshold       = 43005,
+    KeyIsDesiredRenderType                  = 43100,
 
     //audio water mark
     KeyIsAudioWaterMarkContent = 46502,
@@ -1175,6 +1195,10 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     
     // audio soft gain
     KeyIsEnableAudioSoftGain = 46512,
+    
+    // audio stereo playback
+    KeyIsEnableAudioStereoPlayback = 46520,
+    KeyIsAudioStereoPlaybackPosition = 46521,
 
     ///
     KeyIsSmartFlowKey1                   = 49001,
@@ -1269,6 +1293,9 @@ typedef NS_ENUM(NSInteger, Key4GlobalValue) {
     GbKeyAudioGraphThreadStackSizeKB    = 50,
     GbKeyOtherThreadStackSizeKB         = 51,
     GbKeyEnableRefactorLogger           = 52,
+    GbKeyVoicePoolActive                = 53,
+    
+    GbKeyAudioXBatConfigJson            = 60,
 };
 
 typedef NS_ENUM(NSInteger, ImageEnhancementType) {

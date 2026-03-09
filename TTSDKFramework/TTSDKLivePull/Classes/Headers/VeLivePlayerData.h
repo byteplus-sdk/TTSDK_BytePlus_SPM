@@ -5,7 +5,6 @@
 */
 #import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
-#import "TVLPlayerItemPreferences.h"
 #import "VeLivePlayerStream.h"
 #import "VeLivePlayerDef.h"
 NS_ASSUME_NONNULL_BEGIN

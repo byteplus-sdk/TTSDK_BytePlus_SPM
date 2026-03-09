@@ -45,6 +45,8 @@ enum RTSPlayEngineEvent {
     kRtsPlayStarted,               // start player(unused)
     kRtsPlayStopped,               // stop player(unused)
     kRtsPlayUnInited,              // uninit player(unused)
+    kRtsPlayIceStunRequestSent,     // stun bunding request sent
+    kRtsPlayIceStunResponseRecv,    // stun bunding response received
     kRtsPlayIceConnected,          // ice connect success
     kRtsPlayRecvFirstAudioPacket,  // receive first audio packet
     kRtsPlayRecvFirstVideoPacket,  // receive first video packet
@@ -144,7 +146,9 @@ enum RTSTraceType {
 struct RTSPlayEngineStats {
     char json_content[CONTENT_MAX_SIZE];
 };
-
+struct RTSStartPlayRtpRecvStats {
+    char json_content[4096 * 4];
+};
 struct RTSPlayEngineTrace {
     RTSPlayEngineTraceLevel trace_level;
     char stats_tag[CONTENT_MIN_SIZE];
@@ -253,4 +257,38 @@ struct RTSVideoFrame {
     RTSTextureContext* textureContext;
     RTSEncodedContext* encodedContext;
 };
+
+enum RTSRtpMediaType {
+    RTSRtpMediaAny = 0,
+    RTSRtpMediaAudio = 1,
+    RTSRtpMediaVideo = 2,
+    RTSRtpMediaData = 3,
+};
+
+struct RTSRtpPacket {
+    // some paresed data can be stored here to avoid repeat parsing
+    // NOTE: these are part of the interface thus should not change frequently
+    bool marker;
+    uint8_t payload_type;
+    uint16_t seq_number;
+    uint32_t timestamp; // timestamp in rtp header
+    uint32_t ssrc;
+
+    uint8_t  media_type; // RTSRtpMediaType
+
+    uint32_t header_len;
+    uint32_t payload_len;
+    uint32_t padding_len;
+    // * real type is `NetX::NetXRtpPacket*`
+    // * pointer is not owned. `RTSRtpPacket` should not be saved.
+    void* parsed_packet;
+};
+
+struct RTSNackSyncInfo {
+    uint8_t frame_type;  // RTSRtpMediaType
+    uint32_t frame_dts;
+    uint16_t frame_start_seq;
+    uint32_t frame_start_timestamp;
+};
+
 }  // namespace byterts

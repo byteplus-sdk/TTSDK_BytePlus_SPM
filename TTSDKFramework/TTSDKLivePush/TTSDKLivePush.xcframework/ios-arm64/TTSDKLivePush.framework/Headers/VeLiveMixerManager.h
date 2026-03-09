@@ -112,6 +112,34 @@
  *        - `NO`: Do not retain.
  */
 @property (nonatomic, assign) BOOL enableAlpha;
+/**
+ * @locale zh
+ * @brief 是否在本地预览画面中显示该视频流。默认值为 `NO`。
+ * - `YES`：显示。
+ * - `NO`：不显示。
+ */
+/**
+ * @locale en
+ * @brief Whether to display the video stream in the local preview. The default value is `NO`.
+ * - `YES`: Display.
+ * - `NO`: Do not display.
+ */
+@property (nonatomic, assign) BOOL enablePreview;
+
+/**
+ * @locale zh
+ * @brief 是否将该视频流混入推向远端的视频流中。默认值为 `YES`。
+ * - `YES`：混入。
+ * - `NO`：不混入。远端用户将看不到该视频流。
+ */
+/**
+ * @locale en
+ * @brief Whether to mix this video stream into the stream pushed to the remote end. The default value is `YES`.
+ * - `YES`: Mix.
+ * - `NO`: Do not mix. Remote users will not see this video stream.
+ */
+@property (nonatomic, assign) BOOL enableStream;
+
 @end
 
 /**

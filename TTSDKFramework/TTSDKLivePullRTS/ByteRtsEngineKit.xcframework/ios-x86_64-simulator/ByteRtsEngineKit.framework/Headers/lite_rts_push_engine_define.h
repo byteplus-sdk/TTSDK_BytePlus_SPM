@@ -21,6 +21,7 @@ enum RTSPushEngineEvent {
     kRtsPushEncoderRequestKey,     // encoder ask key frame
     kRtsPushEncoderSetRate,        // set bit_rate and frame_rate
     kRtsPushEncoderPsnrCalc,       // control encoder enable/disable psnr calc
+    kRtsPCSessionMsgOnNetBweResult, // on net bwe result
 };
 
 enum RTSPushEngineError {

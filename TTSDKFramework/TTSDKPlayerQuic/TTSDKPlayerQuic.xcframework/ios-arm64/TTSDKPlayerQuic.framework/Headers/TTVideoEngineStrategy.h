@@ -78,6 +78,7 @@ typedef NS_ENUM(NSInteger, TTVideoEngineStrategyAlgoConfigType) {
     TTVideoEngineStrategyAlgoConfigDynamicPlayLoad = 31015,
     TTVideoEngineStrategyAlgoConfigDynamicPlayRange = 31016,
     TTVideoEngineStrategyAlgoConfigDynamicSelectBitrate = 31017,
+    TTVideoEngineStrategyAlgoConfigDynamicCurve = 31025,
     
     TTVideoEngineStrategyAlgoGlobalOptionStart = 50000,    /// VCKeyGlobalOptionStart
     TTVideoEngineStrategyStopBackground = 50001,
@@ -237,6 +238,10 @@ typedef NS_ENUM(NSInteger, TTVideoEngineStrategyRunInfo) {
 - (void)businessEvent:(NSInteger)appId custom:(NSInteger)event stringVal:(NSString *)val;
 
 
+- (nullable TTVideoEngineURLInfo *)getSelectedBitrate:(TTVideoEngineModel *)videoModel
+                                                 type:(TTVideoEngineGearType)type
+                                            extraInfo:(NSDictionary *)extraInfo;
+
 - (nullable TTVideoEngineGearParam)gearVideoModel:(TTVideoEngineModel *)videoModel
                                              type:(TTVideoEngineGearType)type
                                         extraInfo:(TTVideoEngineGearParam)extraInfo
@@ -247,6 +252,8 @@ typedef NS_ENUM(NSInteger, TTVideoEngineStrategyRunInfo) {
 								  extraInfo:(TTVideoEngineGearParam)extraInfo context:(id)context;
 
 - (TTVideoEngineResolutionType)preloadGearVideoModel:(TTVideoEngineModel *)videoModel extraParams:(NSDictionary *) extraParams;
+
+- (TTVideoEngineResolutionType)preloadGearVideoModel:(TTVideoEngineModel *)videoModel extraParams:(NSDictionary *) extraParams params:(NSDictionary *) params;
 
 - (NSDictionary<NSString *, id> *)gearVideoModelDirect:(TTVideoEngineModel *)videoModel
                                              type:(TTVideoEngineGearType)type

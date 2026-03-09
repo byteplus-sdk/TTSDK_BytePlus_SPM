@@ -8,6 +8,7 @@ typedef NS_ENUM(NSInteger, TTAVTraitType) {
     TTLiveCallback = 4,
     TTAVLoadControl = 5,
     TTAVHLSChooseStream = 7,
+    TTAVHLSCustomKey = 11,
 };
 
 @interface TTAVTraitObject : NSObject

@@ -94,6 +94,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  * @locale zh
+ * @brief 播放或预加载的自定义 headers。
+ */
+/**
+ * @locale en
+ * @brief play or preload headers.
+ */
+@property (nonatomic, strong, nullable) NSDictionary<NSString *, NSString *> *customHeaders;
+
+/**
+ * @locale zh
  * @brief 字幕Id。
  */
 /**

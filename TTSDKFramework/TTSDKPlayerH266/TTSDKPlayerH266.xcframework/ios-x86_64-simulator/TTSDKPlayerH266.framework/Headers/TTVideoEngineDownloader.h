@@ -250,6 +250,16 @@ FOUNDATION_EXPORT NSErrorUserInfoKey const TTVideoEngineDownloadUserCancelErrorK
 /**
  * @locale zh
  * @type api
+ * @brief 特殊情况下同步下载任务状态。
+ * @notes  此方法必须在 `getAllTasksWithCompletionHandler` 的 block 回调中调用。
+ * @list 下载
+ * @order 6
+ */
+- (TTVideoEngineDownloadTask *)synchronizeDownloadTaskStatus:(TTVideoEngineDownloadTask *)downloadTask;
+
+/**
+ * @locale zh
+ * @type api
  * @brief 设置最大并发数。默认值为 1。
  */
 /**
@@ -507,6 +517,24 @@ FOUNDATION_EXPORT NSErrorUserInfoKey const TTVideoEngineDownloadUserCancelErrorK
 
 /**
  * @locale zh
+ * @type api
+ * @brief 暂停单个下载任务，并指定是否自动开始下一个等待中的任务。
+ * @notes 此方法需在主线程调用。
+ * @list 下载
+ * @order 8
+ */
+/**
+ * @locale en
+ * @type api
+ * @list 下载
+ * @order 8
+ * @brief Pause a single download task and specify whether to automatically start the next waiting task.
+ * @notes This method needs to be called on the main thread.
+ */
+- (void)suspendWithTryNext:(BOOL)tryNext;
+
+/**
+ * @locale zh
  * @type callback
  * @brief 开始或恢复单个下载任务。
  * @list 下载
@@ -613,6 +641,12 @@ FOUNDATION_EXPORT NSErrorUserInfoKey const TTVideoEngineDownloadUserCancelErrorK
  * @brief Video ID. The unique identifier for a video, which must correspond one-to-one with the video source.
  */
 @property (nonatomic, copy, readonly, nullable) NSString *videoId;
+
+/**
+ * @locale zh
+ * @brief 是否HLS标准加密视频。
+ */
+@property (nonatomic, assign) BOOL isHlsStandardEncrypt;
 
 @end
 
@@ -840,6 +874,16 @@ FOUNDATION_EXPORT NSErrorUserInfoKey const TTVideoEngineDownloadUserCancelErrorK
  * @brief Details of the video information for the download task.
  */
 @property (nonatomic, strong, nullable, readonly) TTVideoEngineModel *videoModel;
+
+/**
+ * @locale zh
+ * @brief 设置视频下载地址扩展参数。
+ */
+/**
+ * @locale en
+ * @brief Set the video url extension parameters.
+ */
+@property (nonatomic, strong, nullable) NSDictionary *urlExtendParams;
 
 @end
 

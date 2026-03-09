@@ -61,6 +61,15 @@ typedef struct HLSChooseBestStreamCtx {
     int (*choose_rendition_infoid)(intptr_t handle, int variant_index);
 } HLSChooseBestStreamCtx;
 
+typedef struct HLSCustomKeyCtx {
+    #define GET_AES_KEY_RET_NEW_KEY 2 // 需要 key 
+    #define GET_AES_KEY_RET_NO_KEY 1 //不需要 key
+    #define GET_AES_KEY_RET_FAIL 0 //失败
+
+    intptr_t handle;
+    int (*get_AES_key)(intptr_t handle, uint8_t *key, int key_size);
+} HLSCustomKeyCtx;
+
 int tt_register_protocol(URLProtocol *prot, int protocol_size);
 
 /**

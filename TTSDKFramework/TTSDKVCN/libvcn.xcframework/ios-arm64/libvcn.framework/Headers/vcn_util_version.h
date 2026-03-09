@@ -9,7 +9,7 @@
 #ifndef vcn_util_version_h
 #define vcn_util_version_h
 #if !defined VCN_VERSION
-#define VCN_VERSION    "ios5.6.2-tob-dynamic-volc" 
+#define VCN_VERSION    "ios5.7.1-tob-dynamic-volc" 
 #endif
 #define AV_NETWORK_VERSION VCN_VERSION
 

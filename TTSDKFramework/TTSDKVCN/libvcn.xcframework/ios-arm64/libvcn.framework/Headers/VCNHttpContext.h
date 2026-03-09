@@ -214,6 +214,7 @@ typedef struct  VCNHttpContext {
     bool need_whole_header;
     bool enable_ip_direct_connect;
     char *ips;
+    int downloadPriority;
 
     VCNHttpParserNotifyer* parserNotifyer;
     VCNHttpParserHelper*   parserHelper;

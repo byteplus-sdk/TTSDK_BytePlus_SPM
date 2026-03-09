@@ -135,6 +135,22 @@ NS_ASSUME_NONNULL_BEGIN
  *       - kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange
  */
 @property (nonatomic, assign) OSType pixelFormat;
+
+/**
+ * @locale zh
+* @type api
+ * @brief 前置摄像头采集时，是否默认为镜像状态。默认值为 `YES`。取值如下：
+ * - `YES`：镜像状态。
+ * - `NO`：非镜像状态。
+ */
+/**
+ * @locale en
+ * @type api
+ * @brief Whether the front camera captures in mirror mode by default. The default value is `YES`. Valid values:
+ * - `YES`: In mirror mode.
+ * - `NO`: In non-mirror mode.
+ */
+@property (nonatomic, assign) BOOL isDefaultFrontCameraMirrored;
 @end
 
 /**

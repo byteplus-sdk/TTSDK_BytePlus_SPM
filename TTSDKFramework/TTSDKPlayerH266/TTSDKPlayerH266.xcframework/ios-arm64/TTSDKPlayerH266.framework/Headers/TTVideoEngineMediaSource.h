@@ -111,6 +111,16 @@ typedef NS_ENUM(NSInteger, TTVideoEngineSourceType) {
  */
 @property (nonatomic, assign) BOOL enableFallbackRefresh;
 
+/**
+ * @locale zh
+ * @brief 播放或预加载的自定义 headers。
+ */
+/**
+ * @locale en
+ * @brief play or preload headers.
+ */
+@property (nonatomic, strong, nullable) NSDictionary<NSString *, NSString *> *customHeaders;
+
 @end
 
 NS_ASSUME_NONNULL_END

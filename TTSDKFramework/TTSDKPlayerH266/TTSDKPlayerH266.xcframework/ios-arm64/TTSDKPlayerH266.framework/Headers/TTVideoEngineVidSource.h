@@ -119,6 +119,26 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  * @locale zh
+ * @brief 设置视频播放地址扩展参数。
+ */
+/**
+ * @locale en
+ * @brief Set the video url extension parameters.
+ */
+@property (nonatomic, strong, nullable) NSDictionary *urlExtendParams;
+
+/**
+ * @locale zh
+ * @brief 播放或预加载的自定义 headers。
+ */
+/**
+ * @locale en
+ * @brief play or preload headers.
+ */
+@property (nonatomic, strong, nullable) NSDictionary<NSString *, NSString *> *customHeaders;
+
+/**
+ * @locale zh
  * @hidden
  * @brief 设置视频编解码策略，详见 [TTVideoEngineCodecStrategy](803941#TTVideoEngineCodecStrategy) 。
  */

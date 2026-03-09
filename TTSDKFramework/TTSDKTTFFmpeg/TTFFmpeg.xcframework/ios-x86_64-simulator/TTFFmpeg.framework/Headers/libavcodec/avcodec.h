@@ -1729,6 +1729,7 @@ typedef struct AVPacket {
  * after decoding.
  **/
 #define AV_PKT_FLAG_DISCARD   0x0004
+#define AV_PKT_FLAG_DIRECT_BUFFER    0x0020  ///< The packet is a IO direct buffer, do not modify
 #define AV_PKT_FLAG_EOF       0x4000 ///< The packet reach stream id eof
 #define AV_PKT_FLAG_NEW_SEG 0x8000 ///< The packet is the first packet from a source in concat
 #define AV_PKT_FLAG_EOR 0x9000  ///< The packet is end of the range

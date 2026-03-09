@@ -4,69 +4,17 @@
 <dict>
 	<key>files</key>
 	<dict>
-		<key>Headers/NSError+TTVideoLive.h</key>
-		<data>
-		tQcwbkN8ZQ7KAhzamDSH6WGMJno=
-		</data>
 		<key>Headers/TTSDKLivePull.h</key>
 		<data>
-		gf9BI7MXLIfbTE418AVFtR0YAdY=
-		</data>
-		<key>Headers/TTVideoLive.h</key>
-		<data>
-		Ldy0SnrdpzfXMNjhf2xC6y5WP9o=
-		</data>
-		<key>Headers/TVLConstDefine.h</key>
-		<data>
-		EwvApJzVUm9mpyZfKDjRC/e1REs=
-		</data>
-		<key>Headers/TVLManager+Interface.h</key>
-		<data>
-		X+b9qpPz0cIBnYQEMjp/wD6CYlE=
-		</data>
-		<key>Headers/TVLManager+Settings.h</key>
-		<data>
-		AuWPSiRT18ze0CD0MbNU2/QNRok=
-		</data>
-		<key>Headers/TVLManager+VR.h</key>
-		<data>
-		RKKcxf5uQs0seriyZO82sqFqOvg=
-		</data>
-		<key>Headers/TVLManager+VideoProcessing.h</key>
-		<data>
-		rLnX+QaS6NMT7fvnsnOQ0xlHYQA=
-		</data>
-		<key>Headers/TVLManager.h</key>
-		<data>
-		TtKxB1iTTpEj2m7ZjcE5pNcA6VM=
-		</data>
-		<key>Headers/TVLOption.h</key>
-		<data>
-		zaF0wOEVJFot29yYz8JspOAEcjA=
-		</data>
-		<key>Headers/TVLPlayerItem.h</key>
-		<data>
-		feCoNUrMhoFs/rc8xxOyRLrmMf4=
-		</data>
-		<key>Headers/TVLPlayerItemPreferences.h</key>
-		<data>
-		boO90V0Y1sRNslz64btaXSh1otQ=
-		</data>
-		<key>Headers/TVLProtocol.h</key>
-		<data>
-		c9MPcy1eIr/l03nTc+FaqdzIkwc=
-		</data>
-		<key>Headers/TVLSettingsManager.h</key>
-		<data>
-		ipso+1jagv3/11yakpX5F+Iu+r0=
+		fqBnAKPh9+owJ4m+1tulhY5PILQ=
 		</data>
 		<key>Headers/VeLivePlayer.h</key>
 		<data>
-		kMdaFZPShuM1c8BNmM0jY3VDWkg=
+		VspJ7Kkh5f1+3cVYOdmNaLpOzkE=
 		</data>
 		<key>Headers/VeLivePlayerData.h</key>
 		<data>
-		mkupd6VpkS1VPnNX/t1CE7/4C7I=
+		r8igF1XMO69NZHrbsbWj8+Uukgw=
 		</data>
 		<key>Headers/VeLivePlayerDef.h</key>
 		<data>
@@ -74,15 +22,11 @@
 		</data>
 		<key>Headers/VeLivePlayerError.h</key>
 		<data>
-		6AgKNgziD4XLWcuFfw/FMMe3YAk=
-		</data>
-		<key>Headers/VeLivePlayerGlobalManager.h</key>
-		<data>
-		dvdqelPnEqyhLyzW1F6twrMjNuw=
+		PHYRmXNVQaeyjTQWjX3YQhXWulA=
 		</data>
 		<key>Headers/VeLivePlayerObserver.h</key>
 		<data>
-		gT4o/NXyxcd+xczqaGt1/DyuZ6g=
+		OT+nlAQ9/4+tcLeQmt10ttcT6hk=
 		</data>
 		<key>Headers/VeLivePlayerStream.h</key>
 		<data>
@@ -94,7 +38,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		uMgc5Kgk3vrvleFcdG/EaxvMCCM=
+		jkn21D7faUkpTPPfP1Ef/WDuPv0=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -103,116 +47,25 @@
 	</dict>
 	<key>files2</key>
 	<dict>
-		<key>Headers/NSError+TTVideoLive.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			GBoGM0FY4R43WfRIPTSdMkHXoLDWy4rXmiGaUVGfGZI=
-			</data>
-		</dict>
 		<key>Headers/TTSDKLivePull.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4W/OfCn921Q9ayrPYEVqucj9FQRZeOrml/Wxl16VQCk=
-			</data>
-		</dict>
-		<key>Headers/TTVideoLive.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			VcO0EIjXwiocBNvHfxeg6ZGCmrg3TdOI6pSBKp69xkI=
-			</data>
-		</dict>
-		<key>Headers/TVLConstDefine.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			vVpf4Z3Td+ziSnbgvA9kwE+UP9CHu7+piLoc4jt1uLU=
-			</data>
-		</dict>
-		<key>Headers/TVLManager+Interface.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			4Za0pBfmeZ9s0fLqND6gamAS468rre6RLxYUPDKTCv8=
-			</data>
-		</dict>
-		<key>Headers/TVLManager+Settings.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			2ZmqAFCJG/HMNTDFBP0Lhvjd7UQp1v1krfpGGw/FNzQ=
-			</data>
-		</dict>
-		<key>Headers/TVLManager+VR.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			0IMBKfjiy2BeLzULO2czAOob2XsB6OA5ioYRFPM20H8=
-			</data>
-		</dict>
-		<key>Headers/TVLManager+VideoProcessing.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			sG311lO3Zv+OEdh4Z+rQImG+DOhlpV13UgNdVwUJUI4=
-			</data>
-		</dict>
-		<key>Headers/TVLManager.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			QduaG9jBpfHw//GNUBFgxeHVYG5TRbInkPxULrNg1CE=
-			</data>
-		</dict>
-		<key>Headers/TVLOption.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			yAXgz6/1avHe+DjxHLL5dfjOr1i7Y0DKQLWxfK2tOMs=
-			</data>
-		</dict>
-		<key>Headers/TVLPlayerItem.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			kAwwqG3FCM6NKG62TPyUQJYIiXpASTNq8KsAMSxMd0I=
-			</data>
-		</dict>
-		<key>Headers/TVLPlayerItemPreferences.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			nTPf7hCkSvK97uOIUz+mFdLQZlTW/4QQp/1AyUAY2pQ=
-			</data>
-		</dict>
-		<key>Headers/TVLProtocol.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			9PbXjx0UhXxWfH0jMx7yT9vb6wMyCR9KCKrK9z9oVc4=
-			</data>
-		</dict>
-		<key>Headers/TVLSettingsManager.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			SkCsmIyuM/dqk22XhrWyvvw4zz4cR9qaOgV4sZ4rSSI=
+			R3NaoQM5g4LltQWH+Z355TzBjZUfDcU6iYHYlaGtN8o=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayer.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iPtksrnOkpSeFFkkGrqhBL+yTZ4+pjjoqAFRF9Ghjoo=
+			ILs0PmHegnAE47YQALxfHkdpXnQ+GXJcDuelihKvi7s=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerData.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cyABgLV/fIkNA8PvVlAiCMENTW4sZ6kd9Nv0HCTn4Ts=
+			8FZyuUIOcN6JIhHzhLa+p390hGogGzDKFPKb+lOpFzU=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerDef.h</key>
@@ -226,21 +79,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JbdMMUIf3FHzhy25zlWo9y2eNVNHbctEqvmLmmUPi1k=
-			</data>
-		</dict>
-		<key>Headers/VeLivePlayerGlobalManager.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			9eSFaJq05IYZD85g5vTxaMegMCp6RHxYUTA0cbQg5UM=
+			xGLJdEdxtvk5hlYOuBtpZ0KE9o0ZzdaUnU/GRzkwPvU=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerObserver.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xfIoEgezWY+cA4eJaWMDraQVTAlReYULiXQIQf98pLE=
+			6nrY8Grovy0cCE9NfwO/Z3G359r4f1oj3yBQDUJdxG0=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerStream.h</key>
