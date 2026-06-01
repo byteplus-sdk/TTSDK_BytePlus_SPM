@@ -1065,6 +1065,9 @@
 #if __has_include("VeLivePusher+ScreenCapture.h")
 #import "VeLivePusher+ScreenCapture.h"
 #endif
+#if __has_include("BDUploadAIGCMetaData.h")
+#import "BDUploadAIGCMetaData.h"
+#endif
 #if __has_include("BDUploadConfiguration.h")
 #import "BDUploadConfiguration.h"
 #endif

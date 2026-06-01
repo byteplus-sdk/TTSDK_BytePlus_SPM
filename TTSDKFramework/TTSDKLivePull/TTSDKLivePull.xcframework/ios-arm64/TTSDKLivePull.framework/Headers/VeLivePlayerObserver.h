@@ -45,6 +45,26 @@
 /**
  * @locale zh
  * @type callback
+ * @brief 播放器信息回调。在播放器有内部错误时，SDK 会触发此回调。
+ * @list playerCallback
+ * @order 2
+ * @param player 触发该回调的播放器对象。详见 TVLManager{@link #TVLManager(VeLivePlayer)}。
+ * @param info 播放器信息。详见 VeLivePlayerError{@link #VeLivePlayerError}。
+ */
+/**
+ * @locale en
+ * @type callback
+ * @brief Triggered when the player encounters an internal error. 
+ * @param player The player object that triggers the callback. See TVLManager{@link #TVLManager(VeLivePlayer)} for details.
+ * @param info The player information. See VeLivePlayerError{@link #VeLivePlayerError} for details.
+ * @list playerCallback
+ * @order 2
+ */
+- (void)onInfo:(TVLManager *_Nonnull)player info:(VeLivePlayerError *_Nonnull)info;
+
+/**
+ * @locale zh
+ * @type callback
  * @brief 视频首帧渲染事件回调。视频首帧渲染成功，或播放过程中发生重试，重试后的第一个视频帧渲染成功，均会触发此回调。
  * @list playerCallback
  * @order 2
@@ -271,6 +291,32 @@
 /**
  * @locale zh
  * @type callback
+ * @brief 当播放器切换流的格式时，SDK 会触发此回调。
+ * @list playerCallback
+ * @order 8.5
+ * @param player 触发该回调的播放器对象。详见 TVLManager{@link #TVLManager(VeLivePlayer)}。
+ * @param fromStreamType 切换前的流格式。详见 VeLivePlayerFormat{@link #VeLivePlayerFormat}。
+ * @param toStreamType 切换后的流格式。详见 VeLivePlayerFormat{@link #VeLivePlayerFormat}。
+ * @param error 触发流格式切换的原因。详见 VeLivePlayerError{@link #VeLivePlayerError}。
+ * @param extraInfo 额外信息，包含切换相关的详细数据。
+ */
+/**
+ * @locale en
+ * @type callback
+ * @brief Triggered when the player switches the stream format. 
+ * @list playerCallback
+ * @order 8.5
+ * @param player The player object that triggers the callback. See TVLManager{@link #TVLManager(VeLivePlayer)} for details.
+ * @param fromStreamType The stream format before switching. See VeLivePlayerFormat{@link #VeLivePlayerFormat} for details.
+ * @param toStreamType The stream format after switching. See VeLivePlayerFormat{@link #VeLivePlayerFormat} for details.
+ * @param error The reason for the stream format switching. See VeLivePlayerError{@link #VeLivePlayerError} for details.
+ * @param extraInfo Additional information containing detailed data related to the switching.
+ */
+- (void)onStreamFormatSwitch:(TVLManager *_Nonnull)player fromStreamFormat:(VeLivePlayerFormat)fromStreamType toStreamFormat:(VeLivePlayerFormat)toStreamType error:(VeLivePlayerError *)error extraInfo:(NSDictionary *)extraInfo;
+
+/**
+ * @locale zh
+ * @type callback
  * @brief 播放状态发生变化时，触发此回调。
  * @list playerCallback
  * @order 9
@@ -412,7 +458,7 @@
  * @list playerCallback
  * @order 15
  */
-- (nullable NSData *)getDrmResourceLoaderCertificateData:(nonnull TVLManager *_Nonnull)player;
+- (nullable NSData *)getDrmResourceLoaderCertificateData:(nonnull TVLManager *)player;
 
 /**
  * @locale zh
@@ -430,7 +476,7 @@
  * @order 16
  * @param player The player instance that triggers the callback.
  */
-- (nullable NSString *)getDrmResourceLoaderLicenseUrl:(nonnull TVLManager *_Nonnull)player;
+- (nullable NSString *)getDrmResourceLoaderLicenseUrl:(nonnull TVLManager *)player;
 
  /**
   * @locale zh

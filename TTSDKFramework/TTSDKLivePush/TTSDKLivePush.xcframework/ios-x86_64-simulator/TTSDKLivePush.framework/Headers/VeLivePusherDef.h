@@ -1949,6 +1949,8 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief http 上传文件请求超时时间，单位ms。设置小于等于0时，会使用默认值
  */
 @property (nonatomic, assign) int uploadFileHttpTimeout;
+
+@property (nonatomic, assign) BOOL enableLogOptimize;
 @end
 
 

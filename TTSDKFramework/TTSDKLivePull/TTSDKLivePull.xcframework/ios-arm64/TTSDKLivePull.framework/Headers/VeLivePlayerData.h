@@ -114,31 +114,34 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  * @locale zh
- * @brief 重试时间间隔，单位为 ms，默认值为 5000，仅在无备流时生效。<br>
- *     - 在无备流的场景下，若遇到网络异常等问题导致播放中断，播放器会立即进行重试，前三次重试为立即执行，第四次及之后的重试将按照设置的重试时间间隔执行；
- *     - 在有备流的场景下，重试时间间隔将不生效，所有重试均会立即执行。
+ * @brief 重试时间间隔。单位为 ms，默认值为 `5000`。如果需要为每个流单独设置重试间隔，可以设置 retryIntervalTimeMs{@link #VeLivePlayerStream#retryIntervalTimeMs}。
  */
 /**
  * @locale en
- * @brief Retry interval, in ms. The default value is 5000 and it is only effective when there is no backup stream. <br/>
- *        - In scenarios without a backup stream, if playback is interrupted due to issues such as network anomalies, the player will immediately retry. The first three retries are executed immediately, and the fourth and subsequent retries will be executed according to the set retry interval.
- *        - In scenarios with a backup stream, the retry interval will not take effect and all retries will be executed immediately.
+ * @brief The retry interval, in ms. The default value is `5000`. To set a separate retry interval for each stream, you can set retryIntervalTimeMs{@link #VeLivePlayerStream#retryIntervalTimeMs}.
  */
 @property (nonatomic, assign) NSInteger retryIntervalTimeMs;
 
 /**
  * @locale zh
- * @brief 在网络连接错误的情况下，播放器最大重试次数，默认值为 5。如果取值为 0，表示关闭播放器内部重试。<br>
- *     - 在无备流的场景下，每次重试，会消耗一次重试次数；
- *     - 在有备流的场景下，每次主备流切换，会消耗一次重试次数。
+ * @brief 在网络连接错误的情况下，播放器的最大重试次数。默认值为 `5`。如果取值为 `0`，表示关闭播放器内部重试。如果需要为每个流单独设置最大重试次数，可以设置 retryMaxCount{@link #VeLivePlayerStream#retryMaxCount}。
  */
 /**
  * @locale en
- * @brief In the case of a network connection error, the maximum number of automatic retries of the player. The default value is `5`. If the value is `0`, the player will not automatically retry.<br/>
- *        - In a scenario without backup streams, each retry consumes one retry attempt.
- *        - In a scenario with backup streams, each primary-backup stream switch consumes one retry attempt.
+ * @brief The maximum number of retries by the player in case of network connection errors. The default value is `5`. If the value is `0`, the player will not automatically retry. To set a separate maximum number of retries for each stream, you can set retryMaxCount{@link #VeLivePlayerStream#retryMaxCount}.
  */
 @property (nonatomic, assign) NSInteger retryMaxCount;
+
+/**
+ * @locale zh
+ * @brief 卡顿超时停止重试阈值。当卡顿时长超过该阈值时，播放器将不再进行重试。单位为 ms。默认值为 `10000`，即 10 秒。
+ */
+/**
+ * @locale en
+ * @list 
+ * @brief The timeout threshold for stopping retries due to stalling. When the stalling duration exceeds this threshold, the player will stop retrying. The unit is ms. The default value is `10000`, which equals 10 seconds.
+ */
+@property (nonatomic, assign) NSInteger stallRetryTimeout;
 
 /**
  * @locale zh
@@ -641,5 +644,40 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy) NSString *url;
 
 @end
+
+/**
+ * @locale zh
+ * @type keytype
+ * @brief 高级配置。
+ */
+/**
+ * @locale en
+ * @type keytype
+ * @brief Advanced configurations.
+ */
+typedef NSString * VeLivePlayerProperty;
+/**
+ * @locale zh
+ * @type keytype
+ * @brief 设置播放器发起 HTTP 请求时附带的自定义请求头。常用于传递鉴权令牌（Token）、Cookie 或业务追踪标识等额外信息。具体使用方法，详见[自定义 HTTP 请求头](https://www.volcengine.com/docs/6469/97857?lang=zh#%E8%87%AA%E5%AE%9A%E4%B9%89-http-%E8%AF%B7%E6%B1%82%E5%A4%B4)。
+ */
+/**
+ * @locale en
+ * @type keytype
+ * @brief Sets custom HTTP headers for the player's HTTP requests. This is commonly used to pass additional information such as authentication tokens, cookies, or business tracking identifiers. For detailed usage, see [Customizing HTTP request headers](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-implementing-advanced-features-3?lang=en#customizing-http-request-headers).
+ */
+OBJC_EXTERN const VeLivePlayerProperty VeLivePlayerKeySetParamsHttpHeaders;
+
+/**
+ * @locale zh
+ * @type keytype
+ * @brief 设置 FLV 低延时（延时 2-3 秒）参数配置。具体使用方法，详见 [FLV 低延时](https://www.volcengine.com/docs/6469/97857?lang=zh#flv-%E4%BD%8E%E5%BB%B6%E6%97%B6)。
+ */
+/**
+ * @locale en
+ * @type keytype
+ * @brief Configures FLV low-latency settings (2–3 seconds latency). For detailed usage, see [Playing low-latency FLV streams](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-implementing-advanced-features-3?lang=en#playing-low-latency-flv-streams).
+ */
+OBJC_EXTERN const VeLivePlayerProperty VeLivePlayerKeySetParamsLowLatencyFlv;
 
 NS_ASSUME_NONNULL_END

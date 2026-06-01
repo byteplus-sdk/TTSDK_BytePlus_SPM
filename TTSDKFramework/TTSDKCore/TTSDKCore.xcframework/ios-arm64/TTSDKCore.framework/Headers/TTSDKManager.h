@@ -195,7 +195,7 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
 
 /**
  * @locale zh
- * @brief enableConsole, 是否开启日志输出到console，默认值为YES
+ * @brief enableConsole, 是否开启日志输出到console，默认值为NO
  */
 @property (nonatomic, assign) BOOL enableConsole;
 
@@ -210,6 +210,14 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
  * @brief 允许写入的日志等级，默认为 TTSDKLogLevelDebug
  */
 @property (nonatomic, assign) TTSDKLogLevel logLevel;
+
+/**
+ * @locale zh
+ * @type api
+ * @brief 通过指定 是否开启日志 获取默认日志配置
+ * @param enabled 是否开启日志
+ */
++ (instancetype)defaultLogConfigurationWithEnabled:(BOOL)enabled;
 @end
 
 /**

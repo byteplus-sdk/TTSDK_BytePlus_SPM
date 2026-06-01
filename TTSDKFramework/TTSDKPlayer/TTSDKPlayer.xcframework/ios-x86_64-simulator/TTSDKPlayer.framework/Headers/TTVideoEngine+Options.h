@@ -821,6 +821,9 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeyIsEnableUpdatePercentPtsInterval        = 42899,
     VEKKeyIsEnableUpdatePercentMinTimeInterval    = 42900,
     VEKKeyIsEnableAudioSpatialMixer               = 43405,
+    
+    VEKKeyIsHLSEnableMasterSwitchOptimize         = 46486, //TOB: hls enable master switch optimize
+    VEKKeyIsEnableIgnoreDemuxerTimeout            = 46487,
     VEKKeyIsEnableVideoOnlyRenderOpt              = 46488,
     VEKKeyIsSpatialMixerFullRetryCount            = 46489,
     VEKKeyIsEnableAudioDiscontinuityOptimize      = 46490,

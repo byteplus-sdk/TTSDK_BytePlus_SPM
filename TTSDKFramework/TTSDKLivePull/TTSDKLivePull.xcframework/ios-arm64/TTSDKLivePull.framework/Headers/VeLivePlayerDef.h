@@ -66,6 +66,16 @@ typedef NS_ENUM(NSInteger, VeLivePlayerStatus) {
      * @brief An error has occurred to the player.
      */
     VeLivePlayerStatusError,
+    
+    /**
+     * @locale zh
+     * @brief 播放器发生卡顿。
+     */
+    /**
+     * @locale en
+     * @brief The player has stalled.
+     */
+    VeLivePlayerStatusStalled,
 };
 
 /**
@@ -611,13 +621,23 @@ typedef NS_ENUM(NSInteger, VeLivePlayerProtocol) {
     
   /**
    * @locale en
-   * @brief HTTP。
+   * @brief HTTP/2.
    */
    /**
     * @locale zh
-    * @brief HTTP 协议。
+    * @brief HTTP/2 协议。
     */
     VeLivePlayerProtocolHTTP2,
+    
+    /**
+     * @locale zh
+     * @brief 默认值。播放器将根据拉流地址自动识别网络协议。目前仅支持自动识别 TCP 和 TLS 协议。如需使用 QUIC 或 HTTP/2 协议，请使用对应取值。
+     */
+    /**
+     * @locale en
+     * @brief The default value. The player will automatically identify the network protocol from the pull stream address. Currently, only TCP and TLS protocols are supported for automatic identification. For QUIC or HTTP/2 protocols, use the corresponding value.
+     */
+    VeLivePlayerProtocolDefault,
 };
 
 /**

@@ -47,6 +47,20 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  * @locale zh
+ * @brief 是否开启平滑切换清晰度功能。默认值为 `NO`。开启后，在调用 switchResolution:{@link #TVLManager(VeLivePlayer)#switchResolution:} 手动切换清晰度时，SDK 会尝试进行平滑过渡，避免出现黑屏或卡顿。取值如下：
+ * - `YES`：开启。
+ * - `NO`：关闭。
+ */
+/**
+ * @locale en
+ * @brief Whether to enable smooth resolution switching. The default value is `NO`. If enabled, the SDK will attempt to perform a smooth transition when you call the switchResolution:{@link #TVLManager(VeLivePlayer)#switchResolution:} method to manually switch the resolution, avoiding black screens or lag. Valid values:
+ * - `YES`: Enable.
+ * - `NO`: Disable.
+ */
+@property (nonatomic, assign) BOOL enableSmoothSwitchResolution;
+
+/**
+ * @locale zh
  * @brief 播放器的默认清晰度档位，默认使用原始流清晰度，详情请参见 [VeLivePlayerResolution](#VeLivePlayerResolution)。
  */
 /**

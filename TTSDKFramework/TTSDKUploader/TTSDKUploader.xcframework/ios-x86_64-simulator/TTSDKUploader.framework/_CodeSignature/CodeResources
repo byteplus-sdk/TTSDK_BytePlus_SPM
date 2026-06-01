@@ -34,7 +34,7 @@
 		</data>
 		<key>Headers/BDImageXUploaderClient+Volc.h</key>
 		<data>
-		FsDTHeeuN/Bh0cqtOQ4Pvqmxwz8=
+		Z+LBgSTN0ryc18kAyi9gnNtSBCc=
 		</data>
 		<key>Headers/BDImageXUploaderClient.h</key>
 		<data>
@@ -52,6 +52,10 @@
 		<data>
 		N3D95mQfuS4Y7IC3X7KwJtnhezo=
 		</data>
+		<key>Headers/BDUploadAIGCMetaData.h</key>
+		<data>
+		deYOwUw3Y4yuAc7qHUE3txy0v6M=
+		</data>
 		<key>Headers/BDUploadConfiguration.h</key>
 		<data>
 		QfufszKNmOPCL1Lgb/0HC1Bocmo=
@@ -62,7 +66,7 @@
 		</data>
 		<key>Headers/BDUploadUtilTool.h</key>
 		<data>
-		qUWr2+82Ysj2OiAojD2ejjMomgs=
+		Rms594BGTt8onHpNnei2Cbub3Wk=
 		</data>
 		<key>Headers/BDVideoUploadEventManager.h</key>
 		<data>
@@ -82,11 +86,11 @@
 		</data>
 		<key>Headers/TTSDKUploader.h</key>
 		<data>
-		4WdwhhdDq9YxvmJHJI0M9hQibEs=
+		tp0+pG2y27KggILJjbQg1X+ZCeo=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		vcjfbTZsLgFpoMPtmHci7UHqx/c=
+		tPdZ4aCj9Rm9z0BhQ8Dm7EySXMc=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -148,7 +152,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			1Ju8LtEoLupXolXTvcvaOlWrtS6RzxIYurO46Z16F7g=
+			awGnmtFvPCBlJX+jSHhVlV405wSVzbSJ/wNs/ZM2ECI=
 			</data>
 		</dict>
 		<key>Headers/BDImageXUploaderClient.h</key>
@@ -179,6 +183,13 @@
 			cQd6g/p6gN2VrsFCvrJD7PffUURX0xUU+qu6FbEcPmI=
 			</data>
 		</dict>
+		<key>Headers/BDUploadAIGCMetaData.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			lgBKM6aPqW04p5LWffl8eRRRrQ7pljJZ1TMJUsts6k4=
+			</data>
+		</dict>
 		<key>Headers/BDUploadConfiguration.h</key>
 		<dict>
 			<key>hash2</key>
@@ -197,7 +208,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			zttY0r3zbYmoYArl5PpIdg2ywrZ2oP/zOYcsm2NIkbA=
+			3y2ktiMIYjDh2C2ORVJlDr1QjNGLp3h7BccZA54EAKQ=
 			</data>
 		</dict>
 		<key>Headers/BDVideoUploadEventManager.h</key>
@@ -232,7 +243,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			j2iu5rzYMjyVmlNY3WzTsev/FMSS/zT6y/u8CXqEqHA=
+			0D28ycEj5QaSA7tGGcEHXHSPBQeIOWefIMJIOn5vh98=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
