@@ -191,6 +191,7 @@ let package = Package(
             path: "./TTSDKFramework/TTSDKPlayerCore",
             resources: [
                 .process("Resources/ttplayer.metallib"),
+                .process("Resources/ttplayer_sim.metallib"),
                 .process("Resources/processor.metallib")
             ],
             publicHeadersPath: ""

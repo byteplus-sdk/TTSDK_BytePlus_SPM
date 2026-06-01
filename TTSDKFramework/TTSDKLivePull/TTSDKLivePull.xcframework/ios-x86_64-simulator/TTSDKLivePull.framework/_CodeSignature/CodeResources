@@ -10,35 +10,35 @@
 		</data>
 		<key>Headers/VeLivePlayer.h</key>
 		<data>
-		VspJ7Kkh5f1+3cVYOdmNaLpOzkE=
+		SlZbtuDtBwXKSuaBo6qnButD8/g=
 		</data>
 		<key>Headers/VeLivePlayerData.h</key>
 		<data>
-		r8igF1XMO69NZHrbsbWj8+Uukgw=
+		/r6N3syE8lSQZZJ1fBCUAICYyHA=
 		</data>
 		<key>Headers/VeLivePlayerDef.h</key>
 		<data>
-		HuYcCp4hH0BQqSdjdVHOxN4gzDg=
+		O2kPbbR8l04gOVy6rqxswqLjIHY=
 		</data>
 		<key>Headers/VeLivePlayerError.h</key>
 		<data>
-		PHYRmXNVQaeyjTQWjX3YQhXWulA=
+		z9uE5M3VWHLpqOJkUpXGTyVCggU=
 		</data>
 		<key>Headers/VeLivePlayerObserver.h</key>
 		<data>
-		OT+nlAQ9/4+tcLeQmt10ttcT6hk=
+		tpBFpQwOQ6nkMI5+5FBDOrEv42o=
 		</data>
 		<key>Headers/VeLivePlayerStream.h</key>
 		<data>
-		RqLSOPxw4MGuzZk2XdQVGfuDmVo=
+		rk6zIavHn3fz02mkx97oSLGKLGU=
 		</data>
 		<key>Headers/VeLivePlayerStreamData.h</key>
 		<data>
-		Xg28IJDPc9270Oba/Lt+oBtcHZU=
+		fMUz1DsgF7XeidBG7Dy89NFoxr8=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		jkn21D7faUkpTPPfP1Ef/WDuPv0=
+		PH3BkGzXjorkdoVYeN7Ag/it4XE=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -58,49 +58,49 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ILs0PmHegnAE47YQALxfHkdpXnQ+GXJcDuelihKvi7s=
+			MysN4Ynygvz7dUEHgH16nv4Fkl6IaCKdKscpe4xLs0A=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerData.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8FZyuUIOcN6JIhHzhLa+p390hGogGzDKFPKb+lOpFzU=
+			vYqmrb6TA2Xnzq3i6lYskpTuTJa9WzOUKuN7vjb8s10=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerDef.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xc1NaQGksvJPWBcqLC3F7zsqqTV1Ggnrny7FFt/8fN8=
+			fQfEUe/DZN9QN8206FoSvW4r2udMbJV6Nvv3T8lZeRk=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerError.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xGLJdEdxtvk5hlYOuBtpZ0KE9o0ZzdaUnU/GRzkwPvU=
+			TeayDgxG3XFocW4PBgtly8fTigHPfuBlAeeEEvrjw/o=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerObserver.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6nrY8Grovy0cCE9NfwO/Z3G359r4f1oj3yBQDUJdxG0=
+			jax2u6PAXxCJUTUQ6DWA9Hc2sdF0EAs0w0Z//0CLdnw=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerStream.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			uQ7QFR3rWap296dMPVxuL4JbQm1vgjYe4mLoqpPCqvM=
+			ofWEki2LBESFtjn1zR56PxxtRQOJ8sbtaajIIOh6dgI=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerStreamData.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QzqKRpPC/JpIChtQY2vRAHQsDlI+qWYecgeqZSC2fkg=
+			HOFP8DfX2SuttLgEx4ESVgEpsAKZsnh4DwkeUmdy6Y8=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

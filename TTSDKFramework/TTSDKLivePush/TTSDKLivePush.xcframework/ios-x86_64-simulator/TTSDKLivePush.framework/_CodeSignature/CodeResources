@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/CommonMacros.h</key>
 		<data>
-		AAxzbKgOFeCPbNZYPgx0RCnQ2Eg=
+		5g8GctYS9f49qiZYeTCx1EEnMAs=
 		</data>
 		<key>Headers/TTSDKLivePush.h</key>
 		<data>
@@ -46,7 +46,7 @@
 		</data>
 		<key>Headers/VeLivePusherDef.h</key>
 		<data>
-		MtOlt5hVVkqN2P00V3m8O1Vrqac=
+		b74fw0DPZHkeOManugjnpEuLQ7s=
 		</data>
 		<key>Headers/VeLivePusherObserver.h</key>
 		<data>
@@ -58,7 +58,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		xJlaPWR25Ky03mm0qTPDirzkijQ=
+		j9Kp+3FWEZXNtb+pVJ814ANSEzk=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -71,7 +71,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7xQUgzmX6TLwicKXLaFDCkjGhMs7dxJL7OZJhG3PICc=
+			XrizS235UbbiBRKl1nCypVvxmPVjsK0BLoWfkQyz4Hg=
 			</data>
 		</dict>
 		<key>Headers/TTSDKLivePush.h</key>
@@ -141,7 +141,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			AOndHgWf7SZnhtbBY4jxj8zWVkcmDbCPdW90RhE8zvI=
+			9JwVZn29z/hI7AMu4fubb7VS90KnFa2vTe0IKT/fQCc=
 			</data>
 		</dict>
 		<key>Headers/VeLivePusherObserver.h</key>
