@@ -24,3 +24,7 @@ For detailed integration guides and API references, please see the official docu
 
 - [BytePlus MediaLive SDK](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-introduction)  
 - [BytePlus VOD Player SDK](https://docs.byteplus.com/en/docs/byteplus-vod/docs-what-is-byteplus-vod)  
+
+## Security and privacy
+This project takes security seriously. 
+For vulnerability reporting and supported versions, see [SECURITY.md](SECURITY.md)
