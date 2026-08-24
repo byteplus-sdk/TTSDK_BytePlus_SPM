@@ -66,7 +66,7 @@ let package = Package(
         .library(
             name: "TTSDK_Uploader",
             targets: [
-                "TTSDKCore", "TTSDKTools", "TTSDKSSL", "TTSDKCrypto", "TTSDKVCN", "TTSDKLibVCN", "TTSDKUploader"
+                "TTSDKCore", "TTSDKTools", "TTSDKSSL", "TTSDKCrypto", "TTSDKVCN", "TTSDKLibVCN", "TTSDKUploader", "TTSDKNetworkManager"
                      ]
         )
     ],
@@ -185,6 +185,10 @@ let package = Package(
         .binaryTarget(
             name: "TTSDKUploader",
             path: "./TTSDKFramework/TTSDKUploader/TTSDKUploader.xcframework"
+        ),
+        .binaryTarget(
+            name: "TTSDKNetworkManager",
+            path: "./TTSDKFramework/TTSDKTTNet/TTNetworkManager.xcframework"
         ),
         .target(
             name: "TTPlayerMetalLib",

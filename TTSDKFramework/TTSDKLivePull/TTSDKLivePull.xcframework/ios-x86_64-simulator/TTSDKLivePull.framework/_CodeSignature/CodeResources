@@ -6,15 +6,23 @@
 	<dict>
 		<key>Headers/TTSDKLivePull.h</key>
 		<data>
-		fqBnAKPh9+owJ4m+1tulhY5PILQ=
+		q64oPsAv1N3frVsuxEgCLmJQ9FQ=
+		</data>
+		<key>Headers/VeLivePlayer+PictureInPicture.h</key>
+		<data>
+		ukhu/kt9yKoVPPySGlrisaSuyfU=
+		</data>
+		<key>Headers/VeLivePlayer+SuperResolution.h</key>
+		<data>
+		svp6yN4fdSb3C6MvBzD9zsmrgQM=
 		</data>
 		<key>Headers/VeLivePlayer.h</key>
 		<data>
-		SlZbtuDtBwXKSuaBo6qnButD8/g=
+		q8PqdGxSbMpMC4GUxSabC1/aCd0=
 		</data>
 		<key>Headers/VeLivePlayerData.h</key>
 		<data>
-		/r6N3syE8lSQZZJ1fBCUAICYyHA=
+		xi9L1zZAhEf67kkbGjpw2xuNBRo=
 		</data>
 		<key>Headers/VeLivePlayerDef.h</key>
 		<data>
@@ -38,7 +46,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		oIvCYgbKN21a7H5/Q9EyYuMsoZU=
+		2gnv+tn94dQx9xpXVmFuxWCC5ww=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -51,21 +59,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			R3NaoQM5g4LltQWH+Z355TzBjZUfDcU6iYHYlaGtN8o=
+			0OTYYY3wnUciulOB4228FXoAbHAcp0BkA/pcv+SXReU=
+			</data>
+		</dict>
+		<key>Headers/VeLivePlayer+PictureInPicture.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/+9to2ffbBqmox1NV8A3wUOBADtC5rWhWgoNH0QQHMg=
+			</data>
+		</dict>
+		<key>Headers/VeLivePlayer+SuperResolution.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			daJiJKWK6MXLh3vf60MD3GstP5h5lLC4q9PSagQr+nw=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayer.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MysN4Ynygvz7dUEHgH16nv4Fkl6IaCKdKscpe4xLs0A=
+			4y0H6rQG1rC6PZjxHBcQkIk/H6w38OXJXePPe9pDZFA=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerData.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vYqmrb6TA2Xnzq3i6lYskpTuTJa9WzOUKuN7vjb8s10=
+			3RgH1kTE0Do0URJwBr2ib611Oha3TtEKSR/4EDHp7ok=
 			</data>
 		</dict>
 		<key>Headers/VeLivePlayerDef.h</key>

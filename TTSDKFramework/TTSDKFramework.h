@@ -9,11 +9,17 @@
 #endif
 #endif
 #endif
+#if __has_include("VeLivePlayer+SuperResolution.h")
+#import "VeLivePlayer+SuperResolution.h"
+#endif
 #if __has_include("VeLivePlayerObserver.h")
 #import "VeLivePlayerObserver.h"
 #endif
 #if __has_include("VeLivePlayerStream.h")
 #import "VeLivePlayerStream.h"
+#endif
+#if __has_include("VeLivePlayer+PictureInPicture.h")
+#import "VeLivePlayer+PictureInPicture.h"
 #endif
 #if __has_include("VeLivePlayerData.h")
 #import "VeLivePlayerData.h"
@@ -35,6 +41,12 @@
 #endif
 #if __has_include("VeLiveCommonProtocol.h")
 #import "VeLiveCommonProtocol.h"
+#endif
+#if __has_include("VolcLogManager.h")
+#import "VolcLogManager.h"
+#endif
+#if __has_include("VolcBaseLogObjcConfig.h")
+#import "VolcBaseLogObjcConfig.h"
 #endif
 #if __has_include("TTAVPlayerMaskInfoInterface.h")
 #import "TTAVPlayerMaskInfoInterface.h"
@@ -228,6 +240,9 @@
 #if __has_include("TTVideoEngine+Options.h")
 #import "TTVideoEngine+Options.h"
 #endif
+#if __has_include("TTVideoEngine+PictureInPicture.h")
+#import "TTVideoEngine+PictureInPicture.h"
+#endif
 #if __has_include("TTVideoEngine.h")
 #import "TTVideoEngine.h"
 #endif
@@ -549,6 +564,9 @@
 #if __has_include("TTVideoEngine+Options.h")
 #import "TTVideoEngine+Options.h"
 #endif
+#if __has_include("TTVideoEngine+PictureInPicture.h")
+#import "TTVideoEngine+PictureInPicture.h"
+#endif
 #if __has_include("TTVideoEngine.h")
 #import "TTVideoEngine.h"
 #endif
@@ -869,6 +887,9 @@
 #endif
 #if __has_include("TTVideoEngine+Options.h")
 #import "TTVideoEngine+Options.h"
+#endif
+#if __has_include("TTVideoEngine+PictureInPicture.h")
+#import "TTVideoEngine+PictureInPicture.h"
 #endif
 #if __has_include("TTVideoEngine.h")
 #import "TTVideoEngine.h"

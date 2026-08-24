@@ -659,6 +659,10 @@ typedef NS_ENUM(NSInteger, VEKKey)
     VEKKeyHLSCustomKeyEncryptEnable_BOOL               = (1 << 14) + (1 << 13) + 22,
     
     VEKKeyIsSkipDownloaderStartupCheck_BOOL            = (1 << 14) + (1 << 13) + 23,
+    /// enable fallback api retry
+    VEKKeyEnableFallbackApiMDLRetry_BOOL               = (1 << 14) + (1 << 13) + 24,
+    /// enable mdl fetcher optimize
+    VEKKeyEnableMDLFetcherOptimize_BOOL                = (1 << 14) + (1 << 13) + 25,
     ///
     ///
     ///tob end
@@ -992,6 +996,9 @@ typedef NS_ENUM(NSInteger, VEKGSKey)
     VEGSKeyRenderAfterResignActive   = 23,
     VEGSKeyEnableEncryptBuryData_BOOL           = 24,
     VEGSKeyEnableReportContentData_BOOL = 25,
+
+    VEGSKeyFFmpegLogLevel            = 64,
+    VEGSKeyTTMPLogLevel              = 65,
     // warning: 0-1000 is for TTPlayer
     
     /// engine key begin ....
@@ -1111,7 +1118,6 @@ typedef NS_ENUM(NSInteger, VEKGSKey)
 
     VEGSKeyIgnoreGlActive            = 22,
 };
-
 
 /**
  * @locale zh

@@ -1179,6 +1179,9 @@ typedef NS_ENUM(NSInteger ,ValuesForKey) {
     KeyIsRadioModeVideoHurryThreshold       = 43005,
     KeyIsDesiredRenderType                  = 43100,
 
+    // maps to KeyIsEnableHttpDnsHostOptimizeSI, in DirSetIntCfg range so it is stored into mAvConfig directly
+    KeyIsEnableHttpDnsHostOptimize          = 46485,
+
     //audio water mark
     KeyIsAudioWaterMarkContent = 46502,
     KeyIsAudioWaterMarkAppId = 46503,
@@ -1296,6 +1299,8 @@ typedef NS_ENUM(NSInteger, Key4GlobalValue) {
     GbKeyVoicePoolActive                = 53,
     
     GbKeyAudioXBatConfigJson            = 60,
+    GbKeyFFmpegLogLevel                 = 64,
+    GbKeyTTMPLogLevel                   = 65,
 };
 
 typedef NS_ENUM(NSInteger, ImageEnhancementType) {

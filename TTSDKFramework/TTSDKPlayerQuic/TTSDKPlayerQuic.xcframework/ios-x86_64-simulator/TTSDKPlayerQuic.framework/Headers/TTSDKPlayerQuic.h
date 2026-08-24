@@ -101,6 +101,7 @@
 #import "TTVideoEngineVidSource.h"
 #import "TTVideoEngine+BufferProcessor.h"
 #import "TTVideoEngine+MasterPlaylist.h"
+#import "TTVideoEngine+PictureInPicture.h"
 #import "TTVideoEngine+Strategy.h"
 #import "TTVideoEngineBufferProcessResult.h"
 #import "TTVideoEngineMasterPlaylist.h"

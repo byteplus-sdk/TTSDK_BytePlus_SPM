@@ -15,6 +15,8 @@
 #import "VeLivePlayerStreamData.h"
 #import "VeLivePlayerDef.h"
 #import "VeLivePlayerError.h"
+#import "VeLivePlayer+PictureInPicture.h"
+#import "VeLivePlayer+SuperResolution.h"
 #import "VeLivePlayer.h"
 #import "VeLivePlayerObserver.h"
 

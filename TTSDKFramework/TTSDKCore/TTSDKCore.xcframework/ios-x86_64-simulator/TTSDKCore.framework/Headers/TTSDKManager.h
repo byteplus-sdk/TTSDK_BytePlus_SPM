@@ -223,6 +223,53 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
 /**
  * @locale zh
  * @type keytype
+ * @brief 埋点上报配置对象
+ */
+@interface TTSDKReportConfiguration : NSObject
+
+/**
+ * @locale zh
+ * @brief 是否使用内置 IPv6 埋点上报 URL，默认为 NO
+ */
+@property (nonatomic, assign) BOOL builtInIPv6ReportURLEnabled;
+
+/**
+ * @locale zh
+ * @brief 自定义埋点上报 URL，默认为 nil。必须包含 http:// 或 https:// scheme，例如 https://example.com
+ */
+@property (nonatomic, copy, nullable) NSString *customReportURL;
+
+/**
+ * @locale zh
+ * @type api
+ * @brief 通过指定是否启用内置 IPv6 埋点上报 URL 获取默认上报配置
+ * @param enabled 是否启用内置 IPv6 埋点上报 URL
+ */
++ (instancetype)defaultReportConfigurationWithBuiltInIPv6ReportURLEnabled:(BOOL)enabled;
+
+/**
+ * @locale zh
+ * @type api
+ * @brief 通过指定是否启用内置 IPv6 埋点上报 URL 和自定义埋点上报 URL 获取默认上报配置
+ * @param enabled 是否启用内置 IPv6 埋点上报 URL
+ * @param customReportURL 自定义埋点上报 URL，必须包含 http:// 或 https:// scheme
+ */
++ (instancetype)defaultReportConfigurationWithBuiltInIPv6ReportURLEnabled:(BOOL)enabled
+                                                          customReportURL:(nullable NSString *)customReportURL;
+
+/**
+ * @locale zh
+ * @type api
+ * @brief 通过指定自定义埋点上报 URL 获取默认上报配置
+ * @param customReportURL 自定义埋点上报 URL，必须包含 http:// 或 https:// scheme
+ */
++ (instancetype)defaultReportConfigurationWithCustomReportURL:(nullable NSString *)customReportURL;
+
+@end
+
+/**
+ * @locale zh
+ * @type keytype
  * @brief 图片业务配置对象
  */
 @interface TTSDKImagexConfiguration : NSObject
@@ -391,6 +438,12 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
 
 /**
  * @locale zh
+ * @brief 初始化上报配置，不设置时不修改 RangersAppLog 上报 URL
+ */
+@property (nonatomic, strong, nullable) TTSDKReportConfiguration *reportConfiguration;
+
+/**
+ * @locale zh
  * @brief 是否使用新的license检验，默认为 NO
  */
 @property (nonatomic, assign) BOOL newLicenseCheckVersion;
@@ -422,9 +475,9 @@ typedef NS_ENUM(NSUInteger, TTSDKLogLevel) {
 /**
  * @locale zh
  * @type api
- * @brief 用指定appID&licensePath获取默认配置
+ * @brief 用指定appID&licenseName获取默认配置 (mainBundle下查找)
  * @param appID appID
- * @param licenseName license name from volc ( E.g demo.lic )
+ * @param licenseName license name from volc ( E.g demo.lic from mainBundle)
  */
 + (instancetype)defaultConfigurationWithAppID:(NSString *)appID licenseName:(NSString *)licenseName;
 

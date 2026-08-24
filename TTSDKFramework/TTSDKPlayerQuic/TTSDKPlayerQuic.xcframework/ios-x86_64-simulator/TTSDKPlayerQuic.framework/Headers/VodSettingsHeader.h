@@ -9,6 +9,9 @@
 #define VodSettingsHeader_h
 
 #import "VodSettingsManager.h"
+#import "VodSettingsNetProtocol.h"
+#import "VodSettingsConfigEnv.h"
+#import "VodSettingsFetcherUtils.h"
 
 
 

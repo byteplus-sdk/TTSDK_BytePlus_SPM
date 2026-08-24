@@ -680,4 +680,11 @@ OBJC_EXTERN const VeLivePlayerProperty VeLivePlayerKeySetParamsHttpHeaders;
  */
 OBJC_EXTERN const VeLivePlayerProperty VeLivePlayerKeySetParamsLowLatencyFlv;
 
+/**
+ * @locale zh
+ * @type keytype
+ * @brief 直播 HLS 场景是否开启 httpdns_host_optimize（跟随 Host header 下发播放内核），默认开启。
+ */
+OBJC_EXTERN const VeLivePlayerProperty VeLivePlayerKeyEnableHttpDnsHostOptimize;
+
 NS_ASSUME_NONNULL_END
