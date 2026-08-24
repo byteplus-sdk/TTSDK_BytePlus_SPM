@@ -7,6 +7,7 @@
 //
 
 #import "BDImageXUploaderClient.h"
+#import "BDUploadAIGCMetaData.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -29,6 +30,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setCustomTosHost:(NSString *)host;
 
 - (void)setEnableForceMeta:(BOOL)enableForceMeta;
+
+- (void)setEnableAIGCMark:(BOOL)enableAIGCMark;
+
+- (void)setAIGCMetaData:(nullable BDUploadAIGCMetaData *)metaData;
+
+- (void)setAIGCMetaDataBase64String:(nullable NSString *)metaDataBase64String;
 
 @end
 

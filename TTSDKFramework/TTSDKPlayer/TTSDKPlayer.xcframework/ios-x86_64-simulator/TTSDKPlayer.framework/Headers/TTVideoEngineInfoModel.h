@@ -248,6 +248,14 @@ FOUNDATION_EXPORT NSString *kTTVideoEngineCodech266;
 @property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video6;
 @property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video7;
 @property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video8;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video9;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video10;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video11;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video12;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video13;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video14;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video15;
+@property (nonatomic, nullable, strong) TTVideoEngineURLInfo *video16;
 
 @property (nonatomic, nullable, strong) NSMutableArray<TTVideoEngineURLInfo *> *videoInfoList;
 

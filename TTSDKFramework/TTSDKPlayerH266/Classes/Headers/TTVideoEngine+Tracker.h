@@ -9,25 +9,6 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-#ifndef __TTVIDEOENGINE_TRACKER__
-#define __TTVIDEOENGINE_TRACKER__
-#if  __has_include("BDTrackerSDK.h")
-#define TTVIDEOENGINE_ENABLE_TRACKER 1
-#else
-#define TTVIDEOENGINE_ENABLE_TRACKER 0
-#endif
-#endif
-
-/**
- * @locale zh
- * @hidden
- */
-/**
- * @locale en
- * @hidden
- */
-typedef void(^TTVideoEngineDeviceInfo)(NSString *_Nullable deviceID, NSString *_Nullable installID, NSString *_Nullable ssID);
-
 /**
  * @locale zh
  * @type api

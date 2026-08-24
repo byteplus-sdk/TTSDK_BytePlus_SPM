@@ -4784,6 +4784,25 @@ typedef NS_ENUM(NSInteger, VEMDLKey) {
  */
 @property(nonatomic, assign) BOOL isSkipDownloaderStartupCheck;
 
+/**
+ * @locale zh
+ * @hidden
+ * @brief enable fallback api mdl retry
+ */
+/**
+ * @locale en
+ * @hidden
+ * @brief enable fallback api mdl retry
+ */
+@property(nonatomic, assign) BOOL enableFallbackApiMDLRetry;
+
+/**
+ * @locale zh
+ * @hidden
+ * @brief enable mdl fetcher optimize
+ */
+@property(nonatomic, assign) BOOL enableMDLFetcherOptimize;
+
 @end
 
 /**

@@ -23,6 +23,7 @@
 #import "BDiOSUploadTask.h"
 #import "BDMaterialUploaderClient.h"
 #import "BDObjectUploaderClient.h"
+#import "BDUploadAIGCMetaData.h"
 #import "BDUploadConfiguration.h"
 #import "BDUploadSessionIdentifierManager.h"
 #import "BDUploadUtilTool.h"

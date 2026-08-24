@@ -42,7 +42,7 @@
 		</data>
 		<key>Headers/TTSDKPlayerH266.h</key>
 		<data>
-		ms/ue6E7wH36VGyZYG10V7ig6t8=
+		WGbgJJ6T2VZ0lc0nXXlZRRYxjB4=
 		</data>
 		<key>Headers/TTVideoCacheManager.h</key>
 		<data>
@@ -90,11 +90,15 @@
 		</data>
 		<key>Headers/TTVideoEngine+Options.h</key>
 		<data>
-		FnWfGHWGHVnJVmc5G1ftqpNRt4c=
+		1cB68os5B/xkS4xuqaPMaiNXBUM=
+		</data>
+		<key>Headers/TTVideoEngine+PictureInPicture.h</key>
+		<data>
+		azEOrlOsvHUFdy7xrwlFeyl5Cto=
 		</data>
 		<key>Headers/TTVideoEngine+Preload.h</key>
 		<data>
-		tkY0cCKRfzCrduuFkscv70Nmxws=
+		PUEjO9HrVMOiiBmFSrLVDFA9z2U=
 		</data>
 		<key>Headers/TTVideoEngine+Strategy.h</key>
 		<data>
@@ -106,7 +110,7 @@
 		</data>
 		<key>Headers/TTVideoEngine+Tracker.h</key>
 		<data>
-		WIj/H2tU3onFYltLW8sdZ+vfPd4=
+		RUUzFPKSpi/P0mctWAkAq7KYkXs=
 		</data>
 		<key>Headers/TTVideoEngine+VR.h</key>
 		<data>
@@ -170,7 +174,7 @@
 		</data>
 		<key>Headers/TTVideoEngineDownloader.h</key>
 		<data>
-		W4L1pvHhai35vss5tiboc54e52E=
+		OTUqHcM/KOLpJJd11952wNg/UgU=
 		</data>
 		<key>Headers/TTVideoEngineEnvConfig.h</key>
 		<data>
@@ -198,7 +202,7 @@
 		</data>
 		<key>Headers/TTVideoEngineHeader.h</key>
 		<data>
-		5PkItSdVMt7L10vOh75ajtsEdWg=
+		gBFB4na7sXUBhPCUpPcPix0oEn8=
 		</data>
 		<key>Headers/TTVideoEngineInfoFetcher.h</key>
 		<data>
@@ -206,7 +210,7 @@
 		</data>
 		<key>Headers/TTVideoEngineInfoModel.h</key>
 		<data>
-		A2LpACyCYDOjDCI1kxvmVkMnUYA=
+		COwFPRcKtqWQaEi2EuSwu0l1Izw=
 		</data>
 		<key>Headers/TTVideoEngineKeys.h</key>
 		<data>
@@ -438,7 +442,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		cPCid1WG/bA/z7PfJpQDz84xwK0=
+		QW8BGYk/zSucExVlaEw2Hx9MONk=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -514,7 +518,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			+pj9e8HTHoCPIG0weEqEBJ27BmjllUlfzbOxOWoJSiM=
+			TZtE1jITVybVNaACwE0W41B9U8yhVVZnuE1EYiinklk=
 			</data>
 		</dict>
 		<key>Headers/TTVideoCacheManager.h</key>
@@ -598,14 +602,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			RmxAorNpQL8OClz1D9bhRldyHb/sHMNZjxwlwamtDV0=
+			2k/sKWJkwF1ezUh+sQ2TjXMcGtfv1lLfdEHixPUPlYE=
+			</data>
+		</dict>
+		<key>Headers/TTVideoEngine+PictureInPicture.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			O472ktUysjK95Q1nDSAhRKV/5U1nYRgMohmIuPlkz1w=
 			</data>
 		</dict>
 		<key>Headers/TTVideoEngine+Preload.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			A9ZpPkOAOX5x0LhGKulSuP2//Zi2iZu+Bbsb9CaILLA=
+			k43xQQdp+T4jHnY0brIQ8bya+1BZ7/IHl9AHS7UNSqQ=
 			</data>
 		</dict>
 		<key>Headers/TTVideoEngine+Strategy.h</key>
@@ -626,7 +637,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kkk1v8rTNqhwxCmUnazFjQ8n0lWJnfxImssEp7k0P/A=
+			T1NNwTTiuWfUm/ImHQHYaE7aby+1MET3K3Hi9c85p3o=
 			</data>
 		</dict>
 		<key>Headers/TTVideoEngine+VR.h</key>
@@ -738,7 +749,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			PFEqAXMCNaKiIlkbbtPbWEcKV36s1qDgYWpfFheWjF4=
+			iFsfxVuO5yAiBHRhFOw0PcwO5hCbnZjgrVz1YlPhBl4=
 			</data>
 		</dict>
 		<key>Headers/TTVideoEngineEnvConfig.h</key>
@@ -787,7 +798,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			WSNonx4X4vqlhca5Azi8Fh7dfIMqck8yrf3CCVjvtyM=
+			vBCrQj9J+qGzt9x2V0lBlXnpa5899kUL0e3Cw8q95+Q=
 			</data>
 		</dict>
 		<key>Headers/TTVideoEngineInfoFetcher.h</key>
@@ -801,7 +812,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GB3g6PPw53WWrD9JwS0EbYl8a8lbZKf38PZabVXam0c=
+			2S6EpVmkv/pwc7F0bj97qGVfC/4DKdpECaEAfQP0YZo=
 			</data>
 		</dict>
 		<key>Headers/TTVideoEngineKeys.h</key>

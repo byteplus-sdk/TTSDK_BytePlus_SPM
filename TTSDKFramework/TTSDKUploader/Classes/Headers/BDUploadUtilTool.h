@@ -21,4 +21,8 @@
 /// - Parameter level: 0 = verbose, 1 = debug, 2 = info, 6 = warn, 7 = error
 - (void)setLogCallback:(void (^)(NSString *info, int level))logCallback;
 
++ (void)setIsForceInner:(BOOL)forceInner;
+
++ (BOOL)getIsForceInner;
+
 @end

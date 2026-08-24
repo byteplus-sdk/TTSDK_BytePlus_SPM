@@ -25,7 +25,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @locale en
  * @brief The pull stream address.
  */
-@property (nonatomic, copy, nonnull) NSString* url;
+@property (nonatomic, copy, nonnull) NSString *url;
 
 /**
  * @locale zh
@@ -76,6 +76,42 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief Whether the stream is a primary or a backup stream. See [VeLivePlayerStreamType](#VeLivePlayerStreamType) for details.
  */
 @property (nonatomic, assign) VeLivePlayerStreamType type;
+
+/**
+ * @locale zh
+ * @brief 流的优先级。取值必须为 `0`（默认值）或正整数。取值越大，优先级越高。
+ */
+/**
+ * @locale en
+ * @brief The priority of the stream. The value must be `0` (default) or a positive integer. A larger value indicates a higher priority.
+ */
+ @property (nonatomic, assign) NSUInteger priority;
+
+/**
+ * @locale zh
+ * @brief 流的最大重试次数，即总播放尝试次数（包含首次尝试）。例如，若取值为 `3`，则在首次播放失败后，播放器最多会再重试 2 次。取值如下：
+ * - `-1`（默认值）：使用 `VeLivePlayerConfiguration` 中 retryMaxCount{@link #VeLivePlayerConfiguration#retryMaxCount} 的取值。
+ * - `0`：不会尝试播放当前流。
+ * - `> 0`：具体次数。
+ */
+/**
+ * @locale en
+ * @brief The maximum number of retry attempts for the stream, representing the total number of playback attempts (including the initial attempt). For example, a value of `3` means the player will retry at most 2 times after the initial failure. Valid values:
+ * - `-1` (Default): Use the retryMaxCount{@link #VeLivePlayerConfiguration#retryMaxCount} value in `VeLivePlayerConfiguration`.
+ * - `0`: Do not attempt to play this stream.
+ * - `> 0`: The specific total number of attempts.
+ */
+@property (nonatomic, assign) NSInteger retryMaxCount;
+
+/**
+ * @locale zh
+ * @brief 重试时间间隔。单位为 ms，默认值为 `-1`。若取值为 `-1`，则使用 `VeLivePlayerConfiguration` 中 retryIntervalTimeMs{@link #VeLivePlayerConfiguration#retryIntervalTimeMs} 的取值。
+ */
+/**
+ * @locale en
+ * @brief The retry interval, in ms. The default value is `-1`. If the value is `-1`, the player uses the retryIntervalTimeMs{@link #VeLivePlayerConfiguration#retryIntervalTimeMs} value in `VeLivePlayerConfiguration`.
+ */
+@property (nonatomic, assign) NSInteger retryIntervalTimeMs;
 
 /**
  * @locale zh

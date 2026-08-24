@@ -4,9 +4,21 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Headers/TTSDKVolcLog.h</key>
+		<data>
+		n8LqZ+yV3GTgVqymL+hctJBbK0g=
+		</data>
+		<key>Headers/VolcBaseLogObjcConfig.h</key>
+		<data>
+		yZx7Qp24I1STNsTkXIDRs+vGURY=
+		</data>
+		<key>Headers/VolcLogManager.h</key>
+		<data>
+		eF4ZeD7I/kStmbU+YXaqkQHzf+w=
+		</data>
 		<key>Info.plist</key>
 		<data>
-		AN9SKNRggsUkJExaCzZLfcknwKY=
+		tl7jnD5oP/0HHkGdp8hZUp1Bryg=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -15,6 +27,27 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Headers/TTSDKVolcLog.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			n22aoL9ZCBydg0qrzU4QzyqruLthcV7UK9x2wrw4i9Q=
+			</data>
+		</dict>
+		<key>Headers/VolcBaseLogObjcConfig.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			O8VtVWoSXMJkCtHyhoXSugq84xkIeUFzcc/A85fjxAI=
+			</data>
+		</dict>
+		<key>Headers/VolcLogManager.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V8sqxmvqArq+6ZavDHy5E3vaNSzZxFo+Xa+VetQ0g1I=
+			</data>
+		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>

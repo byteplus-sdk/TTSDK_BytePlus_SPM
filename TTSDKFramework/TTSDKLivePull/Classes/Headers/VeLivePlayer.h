@@ -499,6 +499,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @notes <br/>
  *        - 需要在调用 [setPlayStreamData:](#TVLManager(VeLivePlayer)-setplaystreamdata) 设置多档位后，调用本方法切换播放器的清晰度档位。
  *        - 调用本方法成功切换档位后，会触发清晰度档位变化 [onResolutionSwitch:resolution:error:reason:](188119#VeLivePlayerObserver-onresolutionswitch-resolution-error-reason) 回调。
+ *        - 为避免在切换清晰度档位时出现黑屏或卡顿，可将 enableSmoothSwitchResolution{@link #VeLivePlayerStreamData#enableSmoothSwitchResolution} 设置为 `YES`。
  * @list playerMethod
  * @order 14
  * @param resolution 设置清晰度的目标档位，详情请参见 [VeLivePlayerResolution](188121#VeLivePlayerResolution) 。
@@ -513,6 +514,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @notes <br/>
  *        - Call [setPlayStreamData:](#TVLManager(VeLivePlayer)-setplaystreamdata) to set multiple resolutions before calling this method.
  *        - Once the player switches to the new resolution after you call this method, the [onResolutionSwitch:resolution:error:reason:](docs-player-sdk-for-ios-callback#VeLivePlayerObserver-onresolutionswitch-resolution-error-reason) callback is triggered.
+ *        - To avoid black screens or lag when switching resolutions, set enableSmoothSwitchResolution{@link #VeLivePlayerStreamData#enableSmoothSwitchResolution} to `YES`.
  * @list playerMethod
  * @order 14
  * @param resolution The video resolution. See VeLivePlayerResolution{@link #VeLivePlayerResolution} for details.
@@ -652,7 +654,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief 设置视频帧回调。
  * @notes 
  *        - 您可以在使用外部渲染的场景下调用本方法，订阅视频帧的解码数据。
- *        - 调用本方法后，会触发 onRenderVideoFrame:videoFrame:回调，回调消息中包含每个视频帧的详细数据。
+ *        - 调用本方法后，会触发 onRenderVideoFrame:videoFrame:{@link #VeLivePlayerObserver#onRenderVideoFrame:videoFrame:} 回调，回调消息中包含每个视频帧的详细数据。
  *        - 如果您使用外部渲染，需要保证音视频同步。
  * @list playerMethod
  * @order 20
@@ -668,7 +670,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief Sets the video frame observer.
  * @notes 
  *        - You can call this method to subscribe to decoded video data for external rendering.
- *        - After you call this method, the onRenderVideoFrame:videoFrame:is triggered once the SDK receives a video frame. The callback contains detailed information of the video frame.
+ *        - After you call this method, the onRenderVideoFrame:videoFrame:{@link #VeLivePlayerObserver#onRenderVideoFrame:videoFrame:} is triggered once the SDK receives a video frame. The callback contains detailed information of the video frame.
  *        - If you use external rendering, you need to make sure the video and audio are synchronized.
  * @list playerMethod
  * @order 20
@@ -715,54 +717,6 @@ NS_ASSUME_NONNULL_BEGIN
  *                         - `NO`: Disable.
  */
 - (void)enableAudioFrameObserver:(BOOL)enable enableRendering:(BOOL)enableRendering;
-
-/**
- * @locale zh
- * @type api
- * @brief 设置是否开启超分。
- * @notes 
- *        - 在收到首帧回调后，调用该方法开启超分。
- *        - 支持在播放中调用该接口，开启或关闭超分。
- *        - 如果机型、分辨率和帧率不符合限制，将无法开启超分，并触发 [onStreamFailedOpenSuperResolution:error:](188119#VeLivePlayerObserver-onstreamfailedopensuperresolution-error) 回调。
- * @list playerMethod
- * @order 22
- * @param enable 是否开启，默认值为 `NO`。<br>
- *                        - `YES`：开启；
- *                        - `NO`：关闭。
- */
-/**
- * @locale en
- * @type api
- * @brief Enables or disables super resolution.
- * @notes <br/>
- *        - Call this method after receiving the onFirstVideoFrameRender:isFirstFrame:callback, or during playback.
- *        - Support calling this method during playback to turn on or off super-resolution.
- *        - If the SDK fails to enable super resolution due to device model, video resolution or frame rate, you will receive the [onStreamFailedOpenSuperResolution:error:](docs-player-sdk-for-ios-callback#VeLivePlayerObserver-onstreamfailedopensuperresolution-error).
- * @list playerMethod
- * @order 22
- * @param enable Whether to enable super resolution. The default value is `NO`. <br/>
- *        - `YES`: Turn on;
- *        - `NO`: Turn off.
- */
-- (void)setEnableSuperResolution:(BOOL)enable;
-
-/**
- * @locale en
- * @brief Set whether to enable video sharpening.
- * @list playerMethod
- * @param enable Set whether to enable video sharpening. The default value is `false`.
- *        - true: Enable;
- *        - false: Disable.
- */
-/**
- * @locale zh
- * @brief 设置是否开启视频锐化。
- * @list playerMethod
- * @param enable 是否开启视频锐化，默认值为 `false`。
- *        - true：开启；
- *        - false：关闭。
- */
-- (void)setEnableSharpen:(BOOL)enable;
 
 /**
  * @locale zh

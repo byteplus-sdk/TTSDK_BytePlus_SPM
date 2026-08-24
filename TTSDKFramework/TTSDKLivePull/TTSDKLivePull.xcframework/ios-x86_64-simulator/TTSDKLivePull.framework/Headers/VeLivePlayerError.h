@@ -1,4 +1,4 @@
-
+#import <Foundation/Foundation.h>
 /**
  Copyright (c) 2023 The VeLivePlayer project authors. All Rights Reserved.
  @brief VeLivePlayerError
@@ -7,12 +7,12 @@
 /**
  * @locale zh
  * @type errorcode
- * @brief 直播播放错误码。
+ * @brief 拉流 SDK 错误码。
  */
 /**
  * @locale en
  * @type errorcode
- * @brief The playback error code.
+ * @brief The Player SDK error codes.
  */
 typedef NS_ENUM(NSInteger, VeLivePlayerErrorCode) {
     /**
@@ -21,405 +21,481 @@ typedef NS_ENUM(NSInteger, VeLivePlayerErrorCode) {
      */
     /**
      * @locale en
-     * @brief No error.
+     * @brief No error. 
      */
     VeLivePlayerNoError = 0,
     
     /**
      * @locale zh
-     * @brief License 证书无效。可能证书集成错误或证书过期，请检查证书集成方式和有效性。
+     * @brief License 无效。可能是 License 集成错误或已过期导致。
+     * **请检查 License 的集成方式和有效期。如果问题仍然存在，请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。**
      */
     /**
      * @locale en
-     * @brief The SDK license is invalid. This error may occur due to incorrect integration of the license or if the license has expired. Review how the license was integrated and ensure that it is still valid.
+     * @brief The license is invalid. This may be caused by a license integration error or an expired license. 
+     * **Please check the license integration and validity period. If the problem persists, please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerInvalidLicense = -1,
     
     /**
      * @locale zh
-     * @brief 调用时传入的参数不合法。请检查入参，并重新调用。
+     * @brief 传入参数不符合规范。
+     * **请检查并重试。**
      */
     /**
      * @locale en
-     * @brief Invalid parameters. Check the input parameter and call the method again.
+     * @brief Invalid parameters. 
+     * **Please check and try again.**
      */
     VeLivePlayerInvalidParameter = -2,
     
     /**
      * @locale zh
-     * @brief 调用被拒绝。方法调用时机不合法，请检查调用时机。
+     * @brief 调用时机错误导致调用被拒绝。
+     * **请检查调用时机并重试。建议在开发阶段处理该错误。**
      */
     /**
      * @locale en
-     * @brief The method call has been rejected. This error may occur when the method is called at an incorrect time.
+     * @brief The call was rejected due to incorrect timing. 
+     * **Please check the timing and try again. It is recommended to handle this error during the development phase.**
      */
     VeLivePlayerErrorRefused = -3,
     
     /**
      * @locale zh
-     * @brief 加载库文件失败。可能是 SDK 集成错误，请检查 SDK 集成方式。
+     * @brief 加载库文件失败。可能是 SDK 集成错误导致。
+     * **请检查 SDK 的集成方式并重试。建议在开发阶段处理该错误。**
      */
     /**
      * @locale en
-     * @brief Failed to load the library file. This error may occur due to incorrect integration of the SDK license.
+     * @brief Failed to load the library file. This may be caused by an SDK integration error. 
+     * **Please check the SDK integration and try again. It is recommended to handle this error during the development phase.**
      */
     VeLivePlayerErrorLibraryLoadFailed = -4,
     
     /**
      * @locale zh
-     * @brief 播放地址不存在或无效。可能是播放地址为空、地址格式不合法或地址长度不合法，请检查播放地址。
+     * @brief 拉流地址不存在或无效。可能是传入的拉流地址为空、格式不合法或长度超限导致。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。如果线上出现该错误，建议通过强提示告知观众播放器不可用，并提醒观众重启播放器。**
      */
     /**
      * @locale en
-     * @brief The pull stream address does not exist or is invalid. This error may occur if the pull stream address is empty, or if the format or length of the address is invalid.
+     * @brief The pull stream address does not exist or is invalid. This may be caused by the pull stream address being empty, having an invalid format, or exceeding the length limit. 
+     * **During development, you can monitor this error to troubleshoot usage issues. If this error occurs in a production environment, it is recommended to notify viewers with a prominent alert that the player is unavailable and ask them to restart the player.**
      */
     VeLivePlayerErrorPlayUrl = -100,
     
     /**
      * @locale zh
-     * @brief 无法获取流数据。可能是直播流不存在、直播流中断或直播已结束，请检查直播状态。
+     * @brief 流数据不存在或网络请求数据失败。可能是直播流不存在、直播流中断、直播已结束导致。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。**
      */
     /**
      * @locale en
-     * @brief Unable to get the stream data. This error may occur if the live stream does not exist, is interrupted, or has ended. Please check the status of the live stream.
+     * @brief The stream data does not exist or the network request failed. This may be caused by the live stream not existing, being interrupted, or having ended. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues.**
      */
     VeLivePlayerErrorNoStreamData = -101,
     
     /**
      * @locale zh
-     * @brief 内部播放重试。可能由于播放器内部错误触发了重试。
+     * @brief 播放器内部重试。可能是播放器内部错误导致。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。**
      */
     /**
      * @locale en
-     * @brief An internal retry to play the live stream, which might happen due to an internal player error.
+     * @brief An internal retry of the player. This may be caused by an internal player error. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues.**
      */
     VeLivePlayerErrorInternalRetryStart = -102,
     
     /**
      * @locale zh
-     * @brief 内部重试失败。内部重试次数达到最大限制，播放器停止重试，您可以尝试重新播放。
+     * @brief 播放器内部重试失败。由于重试次数已达到最大限制，播放器已停止重试。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。**
      */
     /**
      * @locale en
-     * @brief An internal retry failed and the maximum number of internal retries is reached. The player has stopped retrying. You may attempt a manual retry.
+     * @brief Internal retry of the player failed. The player has stopped retrying after reaching the maximum number of retry attempts. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues.**
      */
     VeLivePlayerErrorInternalRetryFailed = -103,
     
     /**
      * @locale zh
-     * @brief DNS 解析失败。可能是播放地址异常或客户端网络异常，请您检查播放地址和网络情况，如果故障未排除，请[创建工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)联系技术支持。
+     * @brief DNS 解析失败。可能是拉流地址异常或客户端网络异常导致。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。**
      */
     /**
      * @locale en
-     * @brief DNS parsing failed. This error may occur due to an error in the pull stream address or the client's network conditions. If the error persists after you verify the pull stream address and network conditions, [create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for assistance.
+     * @brief DNS parsing failed. This may be caused by an abnormal pull stream address or abnormal client network conditions. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues.**
      */
     VeLivePlayerErrorDnsParseFailed = -200,
     
     /**
      * @locale zh
-     * @brief 网络请求失败。请检查网络情况，如果故障未排除，请[创建工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)联系技术支持。
+     * @brief 网络请求失败。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。**
      */
     /**
      * @locale en
-     * @brief The network request failed. Check the network conditions. If the error persists, [create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for assistance.
+     * @brief The network request failed. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues.**
      */
     VeLivePlayerErrorNetworkRequestFailed = -201,
     
     /**
      * @locale zh
-     * @brief 直播格式解封装失败。可能是使用了不支持的直播流格式和协议，或音视频流错误；请检查流格式，如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 解封装失败。可能是使用了播放器不支持的流格式或协议，或音视频流错误导致。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。**
      */
     /**
      * @locale en
-     * @brief Video decapsulation failed. This error may occur if the live stream uses an unsupported format or protocol, or if there is an audio or video error. If the error persists, [create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for assistance.
+     * @brief Demuxing failed. This may be caused by an unsupported stream format or protocol, or audio/video stream errors. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues.**
      */
     VeLivePlayerErrorDemuxFailed = -300,
     
     /**
      * @locale zh
-     * @brief 视频解码失败。可能使用了不支持的直播流音视频格式，或解码器出错；请检查音视频格式，如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 视频解码失败。可能是使用了播放器不支持的直播流音视频格式或解码器出错导致。
+     * **建议更换有效的拉流地址、切换到低码率流或提示网络问题。如果问题仍然存在，请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。**
      */
     /**
      * @locale en
-     * @brief Decoding failed. This error may occur if the live stream uses an unsupported audio or video format. If the error persists, [create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for assistance.
+     * @brief Video decoding failed. This may be caused by an unsupported live stream audio/video format or a decoder error. 
+     * **It is recommended to replace the pull stream address, switch to a low-bitrate stream, or prompt viewers about network issues. If the problem persists, please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorDecodeFailed = -301,
     
     /**
      * @locale zh
-     * @brief 渲染失败。可能是音视频输出设备异常，请重试；如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 渲染失败。可能是音视频输出设备异常导致。
+     * **如果线上出现该错误，建议通过强提示告知观众播放器不可用，并提醒观众重启播放器。**
      */
     /**
      * @locale en
-     * @brief Rendering failed. This error may occur if there is an issue with the audio or video output devices. If the error persists, [create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for assistance.
+     * @brief Rendering failed. This may be caused by an abnormal audio or video output device. 
+     * **If this error occurs in a production environment, it is recommended to notify viewers with a prominent alert that the player is unavailable and ask them to restart the player.**
      */
     VeLivePlayerErrorAVOutputFailed = -302,
     
     /**
      * @locale zh
-     * @brief 该台设备不在超分机型白名单内，不支持超分功能。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 当前设备不在超分机型白名单内，不支持超分功能。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief The device model does not support super resolution. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     * @brief The current device is not on the allowlist of super-resolution models and does not support the super-resolution feature. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSRDeviceUnsupported = -303,
     
     /**
      * @locale zh
-     * @brief 当前分辨率高于超分的最大分辨率限制。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 当前分辨率超出超分限制。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief The current resolution exceeds the upper limit allowed for super resolution. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
-     */
-    VeLivePlayerErrorSRResolutionUnsupported = -304,
+     * @brief The resolution exceeds the super-resolution limit. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
+    */
+     VeLivePlayerErrorSRResolutionUnsupported = -304,
     
     /**
      * @locale zh
-     * @brief 当前帧率高于超分的最大帧率限制。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 当前帧率超出超分限制。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief The current frame rate exceeds the upper limit allowed for super resolution. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     * @brief The frame rate exceeds the super-resolution limit. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSRFpsUnsupported = -305,
     
     /**
      * @locale zh
-     * @brief 超分初始化失败。请检查超分参数配置正确性和版本兼容性，如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 超分初始化失败。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief Fails to initialize super resolution. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support if the error persists.
+     * @brief Failed to initialize super-resolution. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSRInitFail = -306,
     
     /**
      * @locale zh
-     * @brief 超分执行失败。请检查超分参数配置正确性和版本兼容性，如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 超分执行失败。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief Fails to apply super resolution to the video. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support if the error persists.
+     * @brief Failed to execute super-resolution. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSRExecuteFail = -307,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 H.265 硬件解码，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持 H.265 硬解和软解功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
     /**
      * @locale en
-     * @brief The SDK license does not provide support for the H.265 feature.
+     * @brief The basic license you are using does not support the H.265 hardware and software decoding features. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
      */
     VeLivePlayerLicenseUnsupportedH265 = -308,
     
     /**
      * @locale zh
-     * @brief 该台设备系统版本不支持锐化能力；如果有疑问，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=3&SubProductID=P00000076&FlowKey=owVvVTNjDkRmjctcsyNW)。
+     * @brief 当前设备不支持视频锐化功能。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief The device model does not support sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     * @brief The device does not support the video sharpening feature. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSharpenDeviceUnsupported = -309,
     
     /**
      * @locale zh
-     * @brief 当前分辨率高于锐化的最大分辨率限制。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 当前分辨率超出锐化限制。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief The current resolution exceeds the upper limit allowed for sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     * @brief The resolution exceeds the video sharpening limit. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSharpenResolutionUnsupported = -310,
     
     /**
      * @locale zh
-     * @brief 当前帧率高于锐化的最大帧率限制。如您需要帮助，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 当前帧率超出锐化限制。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief The current frame rate exceeds the upper limit allowed for sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for any assistance you may need.
+     * @brief The frame rate exceeds the video sharpening limit. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSharpenFpsUnsupported = -312,
     
     /**
      * @locale zh
-     * @brief 锐化初始化失败。请检查锐化参数配置正确性和版本兼容性，如果故障未排除，请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 锐化初始化失败。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief Fails to initialize sharpen. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support if the error persists.
+     * @brief Failed to initialize video sharpening. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorSharpenInitFail = -313,
     
     /**
      * @locale zh
      * @hidden
-     * @brief 您使用的基础版 License 暂不支持 H266 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持 H.266 软解功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @hidden
-    * @brief The SDK license does not provide support for the H266 feature.
-    */
+    /**
+     * @locale en
+     * @hidden
+     * @brief The basic license you are using does not support the H.266 software decoding feature. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedH266 = -314,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 ABR 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持自适应码率（Adaptive Bit-Rate，简称 ABR）功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the ABR feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support the adaptive bitrate (ABR) streaming feature. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedABR = -315,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 DRM 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持播放 DRM（Digital Rights Management）加密流。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the DRM feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support playing DRM (Digital Rights Management)-encrypted streams. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedDRM = -316,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 SEI 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持 SEI（Supplemental Enhancement Information，补充增强信息）消息接收功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the SEI feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support the Supplemental Enhancement Information (SEI) message reception feature. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedSEI = -317,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持超分能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持超分功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the Super Resolution feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support the super-resolution feature. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedSuperResolution = -318,
 
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持锐化能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持视频锐化功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the sharp feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support the video sharpening feature. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedSharpen = -319,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 Quic 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持 QUIC 协议。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the Quic feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support the QUIC protocol. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedQUIC = -320,
-    
     
     /**
      * @locale zh
      * @hidden
-     * @brief 您使用的基础版 License 暂不支持 CMAF 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持播放 CMAF 流。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @hidden
-    * @brief The SDK license does not provide support for the CMAF feature.
-    */
+    /**
+     * @locale en
+     * @hidden
+     * @brief The basic license you are using does not support playing CMAF streams. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedCMAF = -321,
 
     /**
      * @locale zh
      * @hidden
-     * @brief 您使用的基础版 License 暂不支持 DASH 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持 DASH 协议。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @hidden
-    * @brief The SDK license does not provide support for the DASH feature.
-    */
+    /**
+     * @locale en
+     * @hidden
+     * @brief The basic license you are using does not support the DASH protocol. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedDASH = -322,
-
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 RTM 能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持播放 RTM 流。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the RTM feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support playing RTM streams. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedRTM = -323,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持主备流能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持主备流切换功能。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the main backup feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support the primary-backup stream switching feature. 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedMainBackup = -324,
     
     /**
      * @locale zh
-     * @brief 您使用的基础版 License 暂不支持 flv 低延迟能力，请登录火山引擎[视频直播控制台](https://console.volcengine.com/live/main/sdk)获取高级版 License。
+     * @brief 你使用的基础版 License 不支持播放 FLV 低延时流（延时 2-3 秒）。
+     * **请购买使用高级版 License。有关如何获取高级版 License，详见[获取 SDK License](https://www.volcengine.com/docs/6469/94904?lang=zh)。**
      */
-   /**
-    * @locale en
-    * @brief The SDK license does not provide support for the flv low latency feature.
-    */
+    /**
+     * @locale en
+     * @brief The basic license you are using does not support playing low-latency FLV streams (with a latency of 2 to 3 seconds). 
+     * **Please purchase and use the premium license. For more information on how to get the premium license, see [Getting your SDK license](https://docs.byteplus.com/en/docs/byteplus-media-live/docs-sdk-management?lang=en).**
+     */
     VeLivePlayerErrorLicenseUnsupportedFLVLowLatency = -325,
 
     /**
      * @locale zh
      * @brief DRM 鉴权失败。
+     * **如果线上出现该错误，建议通过强提示告知观众播放器不可用，并提醒观众重启播放器。**
      */
     /**
      * @locale en
-     * @brief DRM authentication fails
+     * @brief DRM authentication failed. 
+     * **If this error occurs in a production environment, it is recommended to notify viewers with a prominent alert that the player is unavailable and ask them to restart the player.**
      */
     VeLivePlayerDRMFetchCKCFailed = -400,
     
     /**
      * @locale zh
-     * @brief 服务器播放上下文（SPC）生成失败。
+     * @brief SPC（Server Playback Context，即服务器播放上下文）生成失败。
+     * **如果线上出现该错误，建议通过强提示告知观众播放器不可用，并提醒观众重启播放器。**
      */
     /**
      * @locale en
-     * @brief Fails to generate Server Playback Context (SPC)
+     * @brief Failed to generate the Server Playback Context (SPC). 
+     * **If this error occurs in a production environment, it is recommended to notify viewers with a prominent alert that the player is unavailable and ask them to restart the player.**
      */
     VeLivePlayerDRMFetchSPCFailed = -401,
     
     /**
      * @locale zh
-     * @brief 播放器不支持清晰度的切换。
+     * @brief 播放器不支持清晰度档位切换。
+     * **在开发阶段，你可以通过监控该错误，排查使用问题。请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
-   /**
-    * @locale en
-    * @brief The player does not support switching of definition.
-    */
+    /**
+     * @locale en
+     * @brief The player does not support quality level switching. 
+     * **During development, you can monitor this error to troubleshoot usage issues. Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
+     */
     VeLivePlayerErrorNotSupportResolutionSwitch = -510,
     
     /**
      * @locale zh
-     * @brief 内部错误。请联系火山引擎[技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076)。
+     * @brief 内部错误。
+     * **请联系火山引擎 [技术支持](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00000076) 了解详情。**
      */
     /**
      * @locale en
-     * @brief Internal error. [Create a ticket](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) to contact BytePlus technical support for assistance.
+     * @brief Internal error. 
+     * **Please contact [BytePlus technical support](https://console.byteplus.com/workorder/create?step=2&SubProductID=P00000980) for details.**
      */
     VeLivePlayerErrorInternal = -999,
     
@@ -428,32 +504,42 @@ typedef NS_ENUM(NSInteger, VeLivePlayerErrorCode) {
 /**
  * @locale zh
  * @type errorcode
- * @brief 直播播放错误。
+ * @brief 拉流 SDK 错误。
  */
 /**
  * @locale en
  * @type errorcode
- * @brief The playback error.
+ * @brief The Player SDK error.
  */
 @interface VeLivePlayerError : NSError
 
 /**
  * @locale zh
- * @brief 直播播放错误码。
+ * @brief 拉流 SDK 错误码。
  */
 /**
  * @locale en
- * @brief The error code.
+ * @brief The Player SDK error code.
  */
 @property (nonatomic, readonly) NSInteger errorCode;
 
 /**
  * @locale zh
- * @brief 直播播放错误信息。
+ * @brief 拉流 SDK 子错误码。
  */
 /**
  * @locale en
- * @brief The error message.
+ * @brief The Player SDK sub error code.
+ */
+@property (nonatomic, readonly) NSInteger subErrorCode;
+
+/**
+ * @locale zh
+ * @brief 拉流 SDK 错误信息。
+ */
+/**
+ * @locale en
+ * @brief The Player SDK error message.
  */
 @property (nonatomic, readonly, nullable) NSString* errorMsg;
 

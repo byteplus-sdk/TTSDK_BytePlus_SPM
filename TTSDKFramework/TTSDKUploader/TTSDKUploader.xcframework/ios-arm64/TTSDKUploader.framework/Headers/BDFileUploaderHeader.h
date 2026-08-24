@@ -11,5 +11,17 @@
 
 #import "BDVideoUploaderClient.h"
 
+#import "BDVideoUploaderClient+Volc.h"
+#import "BDImageXUploaderClient.h"
+#import "BDImageXUploaderClient+Volc.h"
+#import "BDFUConstDefination.h"
+#import "BDMaterialUploaderClient.h"
+#import "BDVideoUploadEventManager.h"
+#import "BDUploadUtilTool.h"
+#import "BDImageXLivePhotoUtil.h"
+
+
+
+
 
 #endif /* BDFileUploaderHeader_h */

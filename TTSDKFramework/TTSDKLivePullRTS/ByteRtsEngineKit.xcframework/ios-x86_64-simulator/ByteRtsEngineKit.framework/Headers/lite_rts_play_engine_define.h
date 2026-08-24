@@ -58,7 +58,8 @@ enum RTSPlayEngineEvent {
     kRtsPlayFirstAudioFrameDecoded, // first audio frame decoded
     kRtsPlayFirstVideoFrameDecoded, // first video frame decoded
     kRtsPlayRecvMediaInfo,         // receiver media info from sdp parser
-    kRtsPlayCustomExtraParams    // custom params: flvip/server_expr_tag/server_id
+    kRtsPlayCustomExtraParams,    // custom params: flvip/server_expr_tag/server_id
+    kRtsPlayBandwidthUpdate,
 };
 
 enum RTSPlayEngineError {
